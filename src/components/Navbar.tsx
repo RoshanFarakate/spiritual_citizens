@@ -39,7 +39,6 @@ export default function Navbar() {
       }}
     >
       <Toolbar>
-        {/* Logo */}
         <Typography
           variant="h6"
           sx={{ flexGrow: 1, display: "flex", alignItems: "center" }}
@@ -51,7 +50,6 @@ export default function Navbar() {
           />
         </Typography>
 
-        {/* Desktop Nav */}
         <Box sx={{ display: { xs: "none", md: "flex" }, gap: 2 }}>
           {navItems.map((item) => (
             <Button
@@ -67,7 +65,6 @@ export default function Navbar() {
           ))}
         </Box>
 
-        {/* Mobile Menu Button */}
         <Box sx={{ display: { xs: "flex", md: "none" } }}>
           <IconButton
             size="large"

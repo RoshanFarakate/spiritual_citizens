@@ -1,24 +1,25 @@
-/* Navbar AppBar - keep transparent */
+.root {
+  margin: 0; 
+  line-height: normal;
+}
+
 .MuiAppBar-root {
   background-color: transparent !important;
   box-shadow: none !important;
 }
 
-/* Desktop navbar buttons */
 .MuiButton-root {
   font-weight: 500;
   font-size: 16px;
-  text-transform: none; /* keep original casing */
-  color: hsla(0, 43%, 3%, 1.00) !important; /* dark text */
+  text-transform: none;
+  color: hsla(0, 43%, 3%, 1.00) !important;
 }
 
-/* Drawer (mobile menu) background */
 .MuiDrawer-paper {
-  background-color: #ffffff !important; /* white drawer */
-  color: #000000 !important; /* black text inside drawer */
+  background-color: #ffffff !important;
+  color: #000000 !important;
 }
 
-/* Drawer list item text */
 .MuiListItemText-primary {
   font-size: 16px;
   font-weight: 500;
