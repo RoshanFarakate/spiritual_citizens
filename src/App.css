@@ -3,24 +3,3 @@
   margin: 0; 
   line-height: normal;
 }
-/* Allow scrolling but hide scrollbar */
-body {
-  overflow: auto;
-  margin: 0;
-  padding: 0;
-}
-
-/* Chrome, Safari */
-body::-webkit-scrollbar {
-  display: none;
-}
-
-/* Firefox */
-body {
-  scrollbar-width: none;
-}
-
-/* Edge/IE */
-body {
-  -ms-overflow-style: none;
-}

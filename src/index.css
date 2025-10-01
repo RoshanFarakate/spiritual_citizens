@@ -1,0 +1,28 @@
+.root {
+  margin: 0; 
+  line-height: normal;
+}
+
+.MuiAppBar-root {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.MuiButton-root {
+  font-weight: 500;
+  font-size: 16px;
+  text-transform: none;
+  color: hsla(0, 43%, 3%, 1.00) !important;
+}
+
+.MuiDrawer-paper {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+.MuiListItemText-primary {
+  font-size: 16px;
+  font-weight: 500;
+  color: #000000 !important;
+  text-align: center;
+}
