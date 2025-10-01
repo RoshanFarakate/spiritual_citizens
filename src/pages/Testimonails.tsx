@@ -1,7 +1,7 @@
 import { Box, Container, Typography, Paper } from "@mui/material";
 import BhupinderImage from "../assets/testimonails_assets/Bhupinder_Kumar.png";
 import PersonAvatar from "../assets/testimonails_assets/Person_avatar.png"; // avatar
-import "../styles/Testimonials.css";
+// import "../styles/Testimonials.css";
 
 const testimonials = [
   {
