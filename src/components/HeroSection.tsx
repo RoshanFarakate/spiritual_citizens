@@ -2,26 +2,28 @@ import React from "react";
 import { Box, Button, Container, Stack, Typography } from "@mui/material";
 import { motion } from "framer-motion";
 
-
 import HeroImage from "./../assets/home_images/home_page_main_image.png";
 
 export default function HeroSection() {
   return (
-    <Box sx={{ bgcolor: "white", py: { xs: 6, md: 12 }, position: "relative" }}>
+    <Box
+      sx={{
+        bgcolor: "white",
+        py: { xs: 6, md: 12 },
+        position: "relative",
+        overflow: "hidden",
+      }}
+    >
       {/* Main Content */}
-      <Container maxWidth="lg"> 
+      <Container maxWidth={false} disableGutters>
         <Stack
           direction={{ xs: "column", md: "row" }}
           alignItems="center"
           spacing={6}
+          sx={{ px: { xs: 2, md: 6 } }}
         >
           {/* Left Content */}
-          <Box
-            flex={1}
-            sx={{
-              mt: { xs: 0, md: 0 }, 
-            }}
-          >
+          <Box flex={1}>
             <Typography variant="h3" component="h1" fontWeight="bold" gutterBottom>
               Where Movement <br /> Meets Mindfulness
             </Typography>
@@ -31,16 +33,7 @@ export default function HeroSection() {
             </Typography>
 
             <Stack direction="row" spacing={2} sx={{ mt: 3, mb: { xs: 10, md: 18 } }}>
-              <Button
-                variant="contained"
-                sx={{
-                  backgroundColor: "orange",
-                  "&:hover": { backgroundColor: "darkorange" },
-                }}
-              >
-                Book a Session
-              </Button>
-
+              {/* Know More First */}
               <Button
                 variant="contained"
                 sx={{
@@ -51,15 +44,26 @@ export default function HeroSection() {
               >
                 Know More
               </Button>
+
+              {/* Book a Session Second */}
+              <Button
+                variant="contained"
+                sx={{
+                  backgroundColor: "orange",
+                  "&:hover": { backgroundColor: "darkorange" },
+                }}
+              >
+                Book a Session
+              </Button>
             </Stack>
           </Box>
 
-          
+          {/* Right Content */}
           <Box
             flex={1}
             sx={{
               textAlign: "center",
-              mt: { xs: -10, md: -20 }, 
+              mt: { xs: -10, md: -20 },
               position: "relative",
               zIndex: 2,
             }}
@@ -70,7 +74,7 @@ export default function HeroSection() {
               style={{
                 maxWidth: "100%",
                 height: "auto",
-                borderRadius: "50%", 
+                borderRadius: "50%",
               }}
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -83,7 +87,7 @@ export default function HeroSection() {
       {/* Blue Section with Stats & Wave */}
       <Box
         sx={{
-          mt: -15, 
+          mt: -15,
           bgcolor: "#2E3B88",
           color: "white",
           width: "100vw",
@@ -95,14 +99,14 @@ export default function HeroSection() {
         }}
       >
         <Box sx={{ py: 10 }}>
-          <Container maxWidth="lg">
+          <Container maxWidth={false} disableGutters>
             <Stack
               direction={{ xs: "column", md: "row" }}
               justifyContent={{ xs: "center", md: "flex-start" }}
               alignItems="center"
               spacing={6}
+              sx={{ px: { xs: 2, md: 6 } }}
             >
-              
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -163,7 +167,7 @@ export default function HeroSection() {
         </Box>
       </Box>
 
-      {/* Extra Blue Section  */}
+      {/* Extra Blue Section */}
       <Box
         sx={{
           bgcolor: "#2E3B88",
@@ -177,8 +181,11 @@ export default function HeroSection() {
           ml: "-50vw",
         }}
       >
-        <Container maxWidth="md" sx={{ position: "relative" }}>
-          
+        <Container
+          maxWidth={false}
+          disableGutters
+          sx={{ position: "relative", px: { xs: 2, md: 6 } }}
+        >
           <motion.div
             initial={{ opacity: 0, y: -50 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -224,7 +231,6 @@ export default function HeroSection() {
             </Typography>
           </motion.div>
 
-         
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}

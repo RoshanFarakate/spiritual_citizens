@@ -25,6 +25,7 @@ export default function Navbar() {
   const handleMenuOpen = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
   };
+
   const handleMenuClose = () => {
     setAnchorEl(null);
   };
@@ -39,9 +40,10 @@ export default function Navbar() {
       }}
     >
       <Toolbar>
+        {/* Logo on left */}
         <Typography
           variant="h6"
-          sx={{ flexGrow: 1, display: "flex", alignItems: "center" }}
+          sx={{ display: "flex", alignItems: "center" }}
         >
           <img
             src={NavBarLogo}
@@ -50,6 +52,10 @@ export default function Navbar() {
           />
         </Typography>
 
+        
+        <Box sx={{ flexGrow: 1 }} />
+
+        {/* Nav Items for Desktop */}
         <Box sx={{ display: { xs: "none", md: "flex" }, gap: 2 }}>
           {navItems.map((item) => (
             <Button
@@ -65,6 +71,7 @@ export default function Navbar() {
           ))}
         </Box>
 
+        {/* Mobile Menu */}
         <Box sx={{ display: { xs: "flex", md: "none" } }}>
           <IconButton
             size="large"

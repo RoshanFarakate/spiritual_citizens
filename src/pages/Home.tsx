@@ -10,10 +10,8 @@ const Home = () => {
   return (
     <>
         <Navbar />
-          {/* <Hero /> */}
         <HeroSection/> 
-         <AboutSection/>
-        
+         <AboutSection/>  
         <Testimonials />
         <Footer/>
     </>

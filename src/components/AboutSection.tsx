@@ -24,7 +24,8 @@ const Section: React.FC<SectionProps> = ({ logo, title, points }) => {
         overflow: "hidden",
         pt: { xs: 6, sm: 8, md: 12 },
         pb: { xs: 6, sm: 8, md: 12 },
-        mt: { xs: 6, md: 8 },
+        mt: "-2px",
+      
       }}
     >
       {/* Black wave */}
@@ -53,7 +54,7 @@ const Section: React.FC<SectionProps> = ({ logo, title, points }) => {
       </Box>
 
       {/* Content */}
-      <Container maxWidth={false} sx={{ position: "relative", zIndex: 4 }}>
+      <Container maxWidth={false} sx={{ position: "relative", zIndex: 4 ,  px: { xs: 3, sm: 6, md: 10, lg: 10},}}>
         {/* Title + Logo */}
         <Box
           sx={{
