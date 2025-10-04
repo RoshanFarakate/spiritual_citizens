@@ -26,3 +26,15 @@
   color: #000000 !important;
   text-align: center;
 }
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+/* Ensure all sections/divs stretch */
+section, div, .MuiBox-root {
+  box-sizing: border-box;
+  width: 100%;
+}

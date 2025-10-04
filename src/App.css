@@ -3,3 +3,47 @@
   margin: 0; 
   line-height: normal;
 }
+/* Hide scrollbar but keep scroll functionality */
+/* Remove default margins and paddings */
+/* html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+} */
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+* {
+  box-sizing: border-box;
+}
+
+section, div, .MuiBox-root {
+  width: 100% !important;
+}
+
+.MuiContainer-root {
+  max-width: 100% !important; /* make all MUI Containers full width */
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+
+/* For Chrome, Safari */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* For Firefox */
+html {
+  scrollbar-width: none;
+}
+
+/* For old IE/Edge */
+body {
+  -ms-overflow-style: none;
+}
+
