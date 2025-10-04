@@ -12,7 +12,8 @@ import StarIcon from "@mui/icons-material/Star";
 import StarBorderIcon from "@mui/icons-material/StarBorder";
 
 import BhupinderImage from "../assets/testimonails_assets/Bhupinder_Kumar.png";
-import PersonAvatar from "../assets/testimonails_assets/Person_avatar.png";
+import PersonAvatar from "../assets/testimonails_assets/Person_avatar.png"; // avatar
+// import "../styles/Testimonials.css";
 
 // Testimonials Data
 const testimonials = [

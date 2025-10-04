@@ -34,7 +34,8 @@ export default function Navbar() {
     <AppBar
       position="static"
       sx={{
-        backgroundColor: "transparent",
+        // backgroundColor: "transparent",
+        backgroundColor: "black",
         boxShadow: "none",
         px: 2,
       }}
