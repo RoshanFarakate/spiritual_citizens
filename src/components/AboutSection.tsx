@@ -7,16 +7,18 @@ import HealthLogo from "./../assets/about_images/Layer_2.png";
 import WorkshopLogo from "./../assets/about_images/Layer_3.png";
 
 interface SectionProps {
+  id?: string;
   logo: string;
   title: string;
   points: string[];
 }
 
-const Section: React.FC<SectionProps> = ({ logo, title, points }) => {
+const Section: React.FC<SectionProps> = ({ id, logo, title, points }) => {
   const isRightSide = title === "Workshops" || title === "Health-Coaching";
 
   return (
     <Box
+      id={id}  // <-- Scroll target
       sx={{
         position: "relative",
         bgcolor: "#2E3B88",
@@ -25,7 +27,6 @@ const Section: React.FC<SectionProps> = ({ logo, title, points }) => {
         pt: { xs: 6, sm: 8, md: 12 },
         pb: { xs: 6, sm: 8, md: 12 },
         mt: "-2px",
-      
       }}
     >
       {/* Black wave */}
@@ -54,7 +55,7 @@ const Section: React.FC<SectionProps> = ({ logo, title, points }) => {
       </Box>
 
       {/* Content */}
-      <Container maxWidth={false} sx={{ position: "relative", zIndex: 4 ,  px: { xs: 3, sm: 6, md: 10, lg: 10},}}>
+      <Container maxWidth={false} sx={{ position: "relative", zIndex: 4, px: { xs: 3, sm: 6, md: 10, lg: 10 }}}>
         {/* Title + Logo */}
         <Box
           sx={{
@@ -66,7 +67,6 @@ const Section: React.FC<SectionProps> = ({ logo, title, points }) => {
             mb: { xs: 2, sm: 3, md: 6 },
           }}
         >
-          {/* Left side (Yoga only) */}
           {!isRightSide && (
             <Box
               component="img"
@@ -91,13 +91,12 @@ const Section: React.FC<SectionProps> = ({ logo, title, points }) => {
               transformOrigin: "left center",
               lineHeight: 1.1,
               position: "relative",
-              whiteSpace: "nowrap", 
+              whiteSpace: "nowrap",
             }}
           >
             {title}
           </Typography>
 
-          {/* Right side (Workshops + Health-Coaching logos) */}
           {isRightSide && (
             <Box
               component="img"
@@ -116,36 +115,35 @@ const Section: React.FC<SectionProps> = ({ logo, title, points }) => {
 
         {/* Bullet list */}
         <List sx={{ p: 0 }}>
-  {points.map((point, index) => (
-    <motion.div
-      key={index}
-      initial={{ opacity: 0, x: -40 }}
-      whileInView={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.45, delay: index * 0.12 }}
-    >
-      <ListItem
-        sx={{
-          display: "list-item",
-          listStyleType: "disc",
-          ml: { xs: 2, sm: 3, md: 4 },   
-          mb: { xs: 0.6, sm: 0.8, md: 1.2 }, 
-          py: 0,
-        }}
-      >
-        <Typography
-          variant="body1"
-          sx={{
-            fontSize: { xs: "0.88rem", sm: "0.95rem", md: "1.08rem", lg: "1.15rem" },
-            lineHeight: { xs: 1.35, sm: 1.45, md: 1.6 },
-          }}
-        >
-          {point}
-        </Typography>
-      </ListItem>
-    </motion.div>
-  ))}
-</List>
-
+          {points.map((point, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, x: -40 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.45, delay: index * 0.12 }}
+            >
+              <ListItem
+                sx={{
+                  display: "list-item",
+                  listStyleType: "disc",
+                  ml: { xs: 2, sm: 3, md: 4 },
+                  mb: { xs: 0.6, sm: 0.8, md: 1.2 },
+                  py: 0,
+                }}
+              >
+                <Typography
+                  variant="body1"
+                  sx={{
+                    fontSize: { xs: "0.88rem", sm: "0.95rem", md: "1.08rem", lg: "1.15rem" },
+                    lineHeight: { xs: 1.35, sm: 1.45, md: 1.6 },
+                  }}
+                >
+                  {point}
+                </Typography>
+              </ListItem>
+            </motion.div>
+          ))}
+        </List>
       </Container>
     </Box>
   );
@@ -155,6 +153,7 @@ export default function AboutSection() {
   return (
     <Box sx={{ bgcolor: "white" }}>
       <Section
+        id="yoga-section"
         logo={YogaLogo}
         title="Yoga"
         points={[
@@ -166,6 +165,7 @@ export default function AboutSection() {
         ]}
       />
       <Section
+        id="workshops-section"
         logo={WorkshopLogo}
         title="Workshops"
         points={[
@@ -179,6 +179,7 @@ export default function AboutSection() {
         ]}
       />
       <Section
+        id="health-coaching-section"
         logo={HealthLogo}
         title="Health-Coaching"
         points={[
