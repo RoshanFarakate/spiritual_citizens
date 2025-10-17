@@ -1,28 +1,64 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Box, Button, Container, Stack, Typography } from "@mui/material";
-import { motion } from "framer-motion";
+import { animate, motion, useMotionValue } from "framer-motion";
+import { Player } from "@lottiefiles/react-lottie-player";
+import Meditation from "./../assets/home_images/Meditation.json";
+import { useNavigate } from "react-router-dom";
 
-import HeroImage from "./../assets/home_images/home_page_main_image.png";
+// ✅ Counter animation component
+type CountUpProps = {
+  from: number;
+  to: number;
+  duration?: number;
+};
+
+function CountUp({ from, to, duration = 2 }: CountUpProps) {
+  const count = useMotionValue(from);
+  const [display, setDisplay] = useState(from);
+
+  useEffect(() => {
+    const controls = animate(count, to, {
+      duration,
+      ease: "easeInOut",
+      onUpdate: (latest: number) => setDisplay(Math.floor(latest)),
+    });
+    return () => controls.stop();
+  }, [count, to, duration]);
+
+  return <motion.span>{display}</motion.span>;
+}
 
 export default function HeroSection() {
+  const navigate = useNavigate();
+
+  const handleKnowMore = () => {
+    navigate("/knowmore");
+  };
+
   return (
     <Box
       sx={{
         bgcolor: "white",
-        py: { xs: 6, md: 12 },
+        py: { xs: 2, md: 4 },
         position: "relative",
         overflow: "hidden",
+        mt: 0,
       }}
     >
-      {/* Main Content */}
+      {/* ================= HERO SECTION ================= */}
       <Container maxWidth={false} disableGutters>
         <Stack
           direction={{ xs: "column", md: "row" }}
           alignItems="center"
+          justifyContent="space-between"
           spacing={6}
-          sx={{ px: { xs: 2, md: 6 } }}
+          sx={{
+            px: { xs: 1, md: 4 },
+            mt: 0,
+            pt: 0,
+          }}
         >
-          {/* Left Content */}
+          {/* ---------- LEFT CONTENT ---------- */}
           <Box flex={1}>
             <Typography variant="h3" component="h1" fontWeight="bold" gutterBottom>
               Where Movement <br /> Meets Mindfulness
@@ -32,20 +68,21 @@ export default function HeroSection() {
               Begin the journey inward. Virtue over strength.
             </Typography>
 
-            <Stack direction="row" spacing={2} sx={{ mt: 3, mb: { xs: 10, md: 18 } }}>
-              {/* Know More First */}
+            <Stack direction="row" spacing={2} sx={{ mt: 3, mb: { xs: 8, md: 10 } }}>
+              {/* ✅ "Know More" navigates to KnowMore page */}
               <Button
                 variant="contained"
+                onClick={handleKnowMore}
                 sx={{
                   backgroundColor: "white",
                   color: "black",
-                  "&:hover": { backgroundColor: "whitesmoke", color: "white" },
+                  border: "1px solid black",
+                  "&:hover": { backgroundColor: "#f5f5f5" },
                 }}
               >
                 Know More
               </Button>
 
-              {/* Book a Session Second */}
               <Button
                 variant="contained"
                 sx={{
@@ -58,36 +95,40 @@ export default function HeroSection() {
             </Stack>
           </Box>
 
-          {/* Right Content */}
+          {/* ---------- RIGHT CONTENT (YOGA LOTTIE) ---------- */}
           <Box
             flex={1}
             sx={{
               textAlign: "center",
-              mt: { xs: -10, md: -20 },
               position: "relative",
-              zIndex: 2,
+              zIndex: 1,
+              mt: { xs: 0, md: -4 },
             }}
           >
-            <motion.img
-              src={HeroImage}
-              alt="Hero Section"
-              style={{
-                maxWidth: "100%",
-                height: "auto",
-                borderRadius: "50%",
-              }}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8 }}
-            />
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1 }}
+            >
+              <Player
+                autoplay
+                loop
+                src={Meditation}
+                style={{
+                  height: "500px",
+                  width: "500px",
+                  margin: "0 auto",
+                }}
+              />
+            </motion.div>
           </Box>
         </Stack>
       </Container>
 
-      {/* Blue Section with Stats & Wave */}
+      {/* ================= BLUE SECTION WITH STATS ================= */}
       <Box
         sx={{
-          mt: -15,
+          mt: -12,
           bgcolor: "#2E3B88",
           color: "white",
           width: "100vw",
@@ -107,6 +148,7 @@ export default function HeroSection() {
               spacing={6}
               sx={{ px: { xs: 2, md: 6 } }}
             >
+              {/* --- Years of Experience --- */}
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -114,13 +156,14 @@ export default function HeroSection() {
                 viewport={{ once: true }}
               >
                 <Typography variant="h3" fontWeight="bold" align="center">
-                  10+
+                  <CountUp from={5} to={10} />+
                 </Typography>
                 <Typography variant="body1" align="center">
                   Years of Experience
                 </Typography>
               </motion.div>
 
+              {/* --- Happy Clients --- */}
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -128,13 +171,14 @@ export default function HeroSection() {
                 viewport={{ once: true }}
               >
                 <Typography variant="h3" fontWeight="bold" align="center">
-                  750+
+                  <CountUp from={100} to={750} />+
                 </Typography>
                 <Typography variant="body1" align="center">
                   Happy Clients
                 </Typography>
               </motion.div>
 
+              {/* --- Programs & Trainings --- */}
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -142,7 +186,7 @@ export default function HeroSection() {
                 viewport={{ once: true }}
               >
                 <Typography variant="h3" fontWeight="bold" align="center">
-                  12
+                  <CountUp from={0} to={12} />
                 </Typography>
                 <Typography variant="body1" align="center">
                   Programs & Trainings
@@ -152,22 +196,35 @@ export default function HeroSection() {
           </Container>
         </Box>
 
-        {/* Wave Divider */}
+        {/* ================= WAVE ANIMATION ================= */}
         <Box
           component="svg"
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 1440 320"
           sx={{ display: "block" }}
         >
-          <path
+          <motion.path
             fill="black"
             fillOpacity="1"
             d="M0,64L48,80C96,96,192,128,288,133.3C384,139,480,117,576,106.7C672,96,768,96,864,122.7C960,149,1056,203,1152,202.7C1248,203,1344,149,1392,122.7L1440,96L1440,320L0,320Z"
-          ></path>
+            animate={{
+              d: [
+                "M0,64L48,80C96,96,192,128,288,133.3C384,139,480,117,576,106.7C672,96,768,96,864,122.7C960,149,1056,203,1152,202.7C1248,203,1344,149,1392,122.7L1440,96L1440,320L0,320Z",
+                "M0,80L48,60C96,40,192,80,288,96C384,112,480,140,576,128C672,116,768,100,864,122.7C960,145,1056,180,1152,182.7C1248,185,1344,140,1392,122.7L1440,100L1440,320L0,320Z",
+                "M0,60L48,80C96,100,192,120,288,110C384,100,480,90,576,106.7C672,123,768,126,864,122.7C960,120,1056,150,1152,160C1248,170,1344,140,1392,122.7L1440,90L1440,320L0,320Z",
+                "M0,64L48,80C96,96,192,128,288,133.3C384,139,480,117,576,106.7C672,96,768,96,864,122.7C960,149,1056,203,1152,202.7C1248,203,1344,149,1392,122.7L1440,96L1440,320L0,320Z",
+              ],
+            }}
+            transition={{
+              duration: 6,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+          />
         </Box>
       </Box>
 
-      {/* Extra Blue Section */}
+      {/* ================= FINAL BLUE SECTION ================= */}
       <Box
         sx={{
           bgcolor: "#2E3B88",
@@ -248,21 +305,23 @@ export default function HeroSection() {
                 textAlign: "justify",
               }}
             >
-              At Spiritual Citizen, we believe that true transformation begins when
-              the body and mind move in harmony. Our vision is rooted in the
-              understanding that movement — when guided by awareness — becomes a
-              sacred practice, not just of physical strength, but of inner clarity,
-              balance, and purpose. We are more than a yoga space or a coaching
-              platform. We are a community for those who seek to live consciously,
-              where breath becomes a guide, and each step forward is aligned with
-              deeper intention. Through a blend of yoga, holistic health coaching, and
-              immersive workshops, we help individuals reconnect with their inner
-              wisdom, awaken their spiritual path, and embody a lifestyle of presence
-              and vitality. In a fast-paced world, mindfulness is a revolution and
-              movement is its rhythm. Whether you're beginning your journey or
-              deepening your practice, Spiritual Citizen invites you to explore the
-              powerful intersection of motion and meditation, strength and softness,
-              the self and the spirit. <b>Come as you are. Leave as who you truly are.</b>
+              At Spiritual Citizen, we believe that true transformation begins when the
+              body and mind move in harmony. Our vision is rooted in the understanding
+              that movement — when guided by awareness — becomes a sacred practice, not
+              just of physical strength, but of inner clarity, balance, and purpose.
+              <br />
+              We are more than a yoga space or a coaching platform. We are a community
+              for those who seek to live consciously, where breath becomes a guide, and
+              each step forward is aligned with deeper intention. Through a blend of
+              yoga, holistic health coaching, and immersive workshops, we help
+              individuals reconnect with their inner wisdom, awaken their spiritual
+              path, and embody a lifestyle of presence and vitality.
+              <br />
+              In a fast-paced world, mindfulness is a revolution and movement is its
+              rhythm. Whether you're beginning your journey or deepening your practice,
+              Spiritual Citizen invites you to explore the powerful intersection of
+              motion and meditation, strength and softness, the self and the spirit.
+              <b> Come as you are. Leave as who you truly are.</b>
             </Typography>
           </motion.div>
         </Container>

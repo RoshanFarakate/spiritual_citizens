@@ -2,7 +2,6 @@ import * as React from "react";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
 import Toolbar from "@mui/material/Toolbar";
-import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import Menu from "@mui/material/Menu";
@@ -10,14 +9,7 @@ import MenuItem from "@mui/material/MenuItem";
 import MenuIcon from "@mui/icons-material/Menu";
 import NavBarLogo from "../assets/home_images/navbar_logo.png";
 
-const navItems = [
-  "Home",
-  "About",
-  "Offerings",
-  "Testimonials",
-  "Join Now",
-  "Contact",
-];
+const navItems = ["Home", "About", "Offerings", "Testimonials", "Contact"];
 
 export default function Navbar() {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
@@ -30,79 +22,114 @@ export default function Navbar() {
     setAnchorEl(null);
   };
 
+  // ✅ Smooth scroll handler
+  const handleScroll = (id: string) => {
+    const section = document.getElementById(id);
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
-    <AppBar
-      position="static"
-      sx={{
-        // backgroundColor: "transparent",
-        backgroundColor: "black",
-        boxShadow: "none",
-        px: 2,
-      }}
-    >
-      <Toolbar>
-        {/* Logo on left */}
-        <Typography
-          variant="h6"
-          sx={{ display: "flex", alignItems: "center" }}
+    <>
+      <AppBar
+        position="fixed"
+        sx={{
+          backgroundColor: "transparent",
+          boxShadow: "none",
+          zIndex: 1300,
+        }}
+      >
+        <Box
+          sx={{
+            backgroundColor: "whitesmoke",
+            boxShadow: "0 4px 10px rgba(0, 0, 0, 0.1)",
+            px: { xs: 2, sm: 4, md: 6 },
+            width: "100%",
+          }}
         >
-          <img
-            src={NavBarLogo}
-            alt="Spiritual Citizens"
-            style={{ height: "40px" }}
-          />
-        </Typography>
+          <Toolbar disableGutters>
+            {/* Left: Logo */}
+            <Box sx={{ display: "flex", alignItems: "center" }}>
+              <img
+                src={NavBarLogo}
+                alt="Spiritual Citizens"
+                style={{ height: "40px", cursor: "pointer" }}
+                onClick={() => handleScroll("home")} // 👈 Logo scrolls to top too
+              />
+            </Box>
 
-        
-        <Box sx={{ flexGrow: 1 }} />
+            <Box sx={{ flexGrow: 1 }} />
 
-        {/* Nav Items for Desktop */}
-        <Box sx={{ display: { xs: "none", md: "flex" }, gap: 2 }}>
-          {navItems.map((item) => (
-            <Button
-              key={item}
+            {/* ✅ Desktop Nav */}
+            <Box
               sx={{
-                color: "hsla(0, 43%, 3%, 1)",
-                fontWeight: 500,
-                textTransform: "none",
+                display: { xs: "none", md: "flex" },
+                gap: 2,
+                justifyContent: "flex-end",
+                alignItems: "center",
               }}
             >
-              {item}
-            </Button>
-          ))}
-        </Box>
+              {navItems.map((item) => (
+                <Button
+                  key={item}
+                  onClick={() => {
+                    handleMenuClose();
+                    handleScroll(item.toLowerCase()); // 👈 Scroll based on id
+                  }}
+                  sx={{
+                    color: "hsla(0, 43%, 3%, 1)",
+                    fontWeight: 500,
+                    textTransform: "none",
+                  }}
+                >
+                  {item}
+                </Button>
+              ))}
+            </Box>
 
-        {/* Mobile Menu */}
-        <Box sx={{ display: { xs: "flex", md: "none" } }}>
-          <IconButton
-            size="large"
-            edge="end"
-            color="inherit"
-            aria-label="menu"
-            onClick={handleMenuOpen}
-          >
-            <MenuIcon sx={{ color: "hsla(0, 43%, 3%, 1)" }} />
-          </IconButton>
-          <Menu
-            anchorEl={anchorEl}
-            open={Boolean(anchorEl)}
-            onClose={handleMenuClose}
-            keepMounted
-            sx={{
-              "& .MuiPaper-root": {
-                backgroundColor: "#fff",
-                color: "#000",
-              },
-            }}
-          >
-            {navItems.map((item) => (
-              <MenuItem key={item} onClick={handleMenuClose}>
-                {item}
-              </MenuItem>
-            ))}
-          </Menu>
+            {/* ✅ Mobile Nav */}
+            <Box sx={{ display: { xs: "flex", md: "none" } }}>
+              <IconButton
+                size="large"
+                edge="end"
+                color="inherit"
+                aria-label="menu"
+                onClick={handleMenuOpen}
+              >
+                <MenuIcon sx={{ color: "hsla(0, 43%, 3%, 1)" }} />
+              </IconButton>
+              <Menu
+                anchorEl={anchorEl}
+                open={Boolean(anchorEl)}
+                onClose={handleMenuClose}
+                keepMounted
+                sx={{
+                  "& .MuiPaper-root": {
+                    backgroundColor: "#fff",
+                    color: "#000",
+                  },
+                }}
+              >
+                {navItems.map((item) => (
+                  <MenuItem
+                    key={item}
+                    onClick={() => {
+                      handleMenuClose();
+                      handleScroll(item.toLowerCase());
+                    }}
+                  >
+                    {item}
+                  </MenuItem>
+                ))}
+              </Menu>
+            </Box>
+          </Toolbar>
         </Box>
-      </Toolbar>
-    </AppBar>
+      </AppBar>
+
+      {/* Spacer to prevent overlap */}
+      <Toolbar />
+    </>
   );
 }

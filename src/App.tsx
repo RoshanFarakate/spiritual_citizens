@@ -1,27 +1,43 @@
-
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import './index.css'
-import Navbar from './components/Navbar'
-import Home from './pages/Home'
-import Footer from './components/Footer'
-import Hero from './pages/Hero'
-import Testimonials from './pages/Testimonails'
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import './index.css';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import CarouselPlaceholder from './pages/CarouselPlaceholder';
+import AboutSection from './components/AboutSection';
+import HeroSection from './components/HeroSection';
+import ProfileAndTestimonials from './pages/Testimonails';
+import ImageCarousel from './pages/ImageCarousel';
+import KnowMore from './pages/KnowMore';
 
 function App() {
-
   return (
-    <>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path='hero' element={<Hero />} />
-          <Route path="/navbar" element={<Navbar />} />
-          <Route path="/footer" element={<Footer/>}/>
-          <Route path="/testimonials" element={<Testimonials />} />
-        </Routes>
-      </BrowserRouter>
-    </>
-  )
+    <Router>
+      <Navbar />
+
+      {/* ✅ Define Routes here */}
+      <Routes>
+        {/* Main Home Page Route */}
+        <Route
+          path="/"
+          element={
+            <>
+              <HeroSection />
+              <CarouselPlaceholder />
+              <ImageCarousel />
+              <ProfileAndTestimonials />
+              <AboutSection />
+            </>
+          }
+        />
+
+        {/* ✅ Know More Page */}
+        <Route path="/knowmore" element={<KnowMore />} />
+        
+      </Routes>
+
+      <Footer />
+    </Router>
+  );
 }
 
-export default App
+export default App;

@@ -12,37 +12,43 @@ import StarIcon from "@mui/icons-material/Star";
 import StarBorderIcon from "@mui/icons-material/StarBorder";
 
 import BhupinderImage from "../assets/testimonails_assets/Bhupinder_Kumar.png";
-import PersonAvatar from "../assets/testimonails_assets/Person_avatar.png"; // avatar
-// import "../styles/Testimonials.css";
+import PersonAvatar from "../assets/testimonails_assets/Person_avatar.png";
+import Person2 from "../assets/testimonails_assets/Person2.jpeg";
+import Person3 from "../assets/testimonails_assets/Person3.jpg";
 
-// Testimonials Data
+// ✅ Testimonials Data with Profession
 const testimonials = [
   {
     name: "Dolly",
+    profession: "Workshop Participant",
     feedback:
       "The workshop on Saturday was very engaging, informative, and involving. Everyone participated as they were given the opportunity to express their views. The blindfold walk for trust was an interesting concept. And finally, the clay pot had such high significance to the topic—it was simply amazing.",
     rating: 5,
   },
   {
-    name: "Jane Asuncion · Chestnut Ave",
+    name: "ASHOK HARBHAJANKA",
+    profession: "Wellness Enthusiast",
     feedback:
       "Mr. Kumar, you amaze me with all your stories. With all my pains and aches (2 surgeries in 2 months), caregiver to my husband, caretaker for a big dog, and grandma duties… I still find time to read my long stories. Thank you for sharing your wisdom!",
     rating: 4,
   },
   {
-    name: "Venus Bhasin",
+    name: "Renu Mallhi",
+    profession: "Education Professional",
     feedback:
       "The 'Who Am I' workshop was truly touching, thought-provoking, and transformative. It offered emotional depth and self-discovery, leaving a lasting impact. We should consider conducting this workshop for children too.",
     rating: 5,
   },
   {
     name: "Arjun Sharma",
+    profession: "Yoga Practitioner",
     feedback:
       "This was one of the best spiritual experiences of my life. It gave me clarity and inner peace.",
     rating: 4.5,
   },
   {
     name: "Priya K",
+    profession: "Mindfulness Learner",
     feedback:
       "I loved the mindful practices shared in the session. They are practical and easy to integrate into daily life.",
     rating: 5,
@@ -58,6 +64,18 @@ const ProfileAndTestimonials = () => {
         <StarBorderIcon key={i} sx={{ color: "#FFD700", fontSize: 22 }} />
       )
     );
+
+  // ✅ Function to get correct photo
+  const getImageForName = (name: string) => {
+    switch (name) {
+      case "Renu Mallhi":
+        return Person2;
+      case "ASHOK HARBHAJANKA":
+        return Person3;
+      default:
+        return PersonAvatar;
+    }
+  };
 
   return (
     <Box sx={{ overflowX: "hidden" }}>
@@ -79,7 +97,7 @@ const ProfileAndTestimonials = () => {
             position: "relative",
             zIndex: 1,
             py: { xs: 4, md: 6 },
-            px: { xs: 3, sm: 6, md: 10, lg: 14 }, // ⬅️ Added horizontal padding for left spacing
+            px: { xs: 3, sm: 6, md: 10, lg: 14 },
             display: "flex",
             flexDirection: { xs: "column", md: "row" },
             alignItems: { xs: "center", md: "flex-start" },
@@ -87,7 +105,6 @@ const ProfileAndTestimonials = () => {
           }}
         >
           <Box sx={{ flex: 2, textAlign: { xs: "center", md: "left" } }}>
-            {/* Animate Only Name */}
             <motion.div
               initial={{ opacity: 0, y: -30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -107,7 +124,6 @@ const ProfileAndTestimonials = () => {
               </Typography>
             </motion.div>
 
-            {/* Static Subtitle and Description */}
             <Typography
               variant="h5"
               sx={{
@@ -196,7 +212,6 @@ const ProfileAndTestimonials = () => {
         }}
       >
         <Container maxWidth="lg">
-          {/* Section Title */}
           <Typography
             variant="h3"
             sx={{
@@ -225,7 +240,6 @@ const ProfileAndTestimonials = () => {
             </Typography>
           </Typography>
 
-          {/* Swiper Carousel */}
           <Swiper
             modules={[Autoplay, Pagination, Navigation]}
             spaceBetween={30}
@@ -271,8 +285,8 @@ const ProfileAndTestimonials = () => {
                   >
                     <Box
                       component="img"
-                      src={PersonAvatar}
-                      alt="avatar"
+                      src={getImageForName(t.name)}
+                      alt={t.name}
                       sx={{
                         width: 50,
                         height: 50,
@@ -281,12 +295,25 @@ const ProfileAndTestimonials = () => {
                         border: "2px solid #FFD700",
                       }}
                     />
-                    <Typography
-                      variant="h6"
-                      sx={{ fontWeight: 600, color: "#000" }}
-                    >
-                      {t.name}
-                    </Typography>
+                    <Box sx={{ textAlign: "left" }}>
+                      <Typography
+                        variant="h6"
+                        sx={{ fontWeight: 600, color: "#000" }}
+                      >
+                        {t.name}
+                      </Typography>
+                      <Typography
+                        variant="body2"
+                        sx={{
+                          fontStyle: "italic",
+                          color: "gray",
+                          fontSize: "0.9rem",
+                          lineHeight: 1.3,
+                        }}
+                      >
+                        {t.profession}
+                      </Typography>
+                    </Box>
                   </Box>
 
                   <Typography
@@ -302,7 +329,6 @@ const ProfileAndTestimonials = () => {
                     "{t.feedback}"
                   </Typography>
 
-                  {/* ⭐ Rating Stars */}
                   <Box sx={{ display: "flex", justifyContent: "center", mt: 1 }}>
                     {renderStars(t.rating)}
                   </Box>

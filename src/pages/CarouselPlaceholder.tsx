@@ -1,19 +1,35 @@
 import React from "react";
-import { Box, Typography } from "@mui/material";
-import OfferingOne from "../assets/offerings_images/offering_one.png";
+import { Box, Typography } from "@mui/material"; 
+
+// worshop
+import OfferingOne from "../assets/offerings_images/offering_one.png"; 
+// yoga
 import OfferingTwo from "../assets/offerings_images/offering_two.png";
+// health coaching
 import OfferingThree from "../assets/offerings_images/offering_three.png";
 
-const CarouselPlaceholder: React.FC = () => {
+const CarouselPlaceholder = () => {
+  const handleClick = (label: string) => {
+    let sectionId = "";
+    if (label === "WORKSHOPS") sectionId = "workshops-section";
+    else if (label === "YOGA") sectionId = "yoga-section";
+    else sectionId = "health-coaching-section";
+
+    const section = document.getElementById(sectionId);
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <Box sx={{ width: "100%" }}>
       {/* ================= Desktop / Laptop Layout ================= */}
       <Box
         sx={{
-          display: { xs: "none", sm: "block" }, // hide on mobile
+          display: { xs: "none", sm: "block" },
           position: "relative",
           width: "100%",
-          height: "57vw", // needed because of absolute positioning
+          height: "57vw",
         }}
       >
         {/* Top Black Rectangle */}
@@ -90,10 +106,28 @@ const CarouselPlaceholder: React.FC = () => {
         </Typography>
 
         {/* Domes + Images + Labels */}
-        {[ 
-          { img: OfferingOne, label: "WORKSHOPS", domeLeft: "10.2vw", imgLeft: "12.8vw", textLeft: "10.2vw" },
-          { img: OfferingTwo, label: "YOGA", domeLeft: "34.6vw", imgLeft: "40.9vw", textLeft: "34.6vw" },
-          { img: OfferingThree, label: "HEALTH COACHING", domeLeft: "64.1vw", imgLeft: "68.9vw", textLeft: "64.1vw" },
+        {[
+          {
+            img: OfferingOne,
+            label: "WORKSHOPS",
+            domeLeft: "10.2vw",
+            imgLeft: "12.8vw",
+            textLeft: "10.2vw",
+          },
+          {
+            img: OfferingTwo,
+            label: "YOGA",
+            domeLeft: "34.6vw",
+            imgLeft: "40.9vw",
+            textLeft: "34.6vw",
+          },
+          {
+            img: OfferingThree,
+            label: "HEALTH COACHING",
+            domeLeft: "64.1vw",
+            imgLeft: "68.9vw",
+            textLeft: "64.1vw",
+          },
         ].map((item, i) => (
           <React.Fragment key={i}>
             {/* Dome */}
@@ -113,6 +147,8 @@ const CarouselPlaceholder: React.FC = () => {
             <Box
               component="img"
               src={item.img}
+              alt={item.label}
+              onClick={() => handleClick(item.label)}
               sx={{
                 width: i === 0 ? "20.4vw" : i === 1 ? "17.6vw" : "18.1vw",
                 height: i === 0 ? "17.3vw" : i === 1 ? "17vw" : "15vw",
@@ -121,6 +157,9 @@ const CarouselPlaceholder: React.FC = () => {
                 left: item.imgLeft,
                 zIndex: 6,
                 borderRadius: "8px",
+                cursor: "pointer",
+                transition: "transform 0.3s",
+                "&:hover": { transform: "scale(1.05)" },
               }}
             />
             {/* Label */}
@@ -146,7 +185,7 @@ const CarouselPlaceholder: React.FC = () => {
       {/* ================= Mobile Layout ================= */}
       <Box
         sx={{
-          display: { xs: "flex", sm: "none" }, // hide on desktop
+          display: { xs: "flex", sm: "none" },
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
@@ -180,7 +219,7 @@ const CarouselPlaceholder: React.FC = () => {
           Choose what you want from us
         </Typography>
 
-        {[ 
+        {[
           { img: OfferingOne, label: "WORKSHOPS" },
           { img: OfferingTwo, label: "YOGA" },
           { img: OfferingThree, label: "HEALTH COACHING" },
@@ -209,10 +248,15 @@ const CarouselPlaceholder: React.FC = () => {
               <Box
                 component="img"
                 src={item.img}
+                alt={item.label}
+                onClick={() => handleClick(item.label)}
                 sx={{
                   width: "50vw",
                   height: "38vw",
                   borderRadius: "8px",
+                  cursor: "pointer",
+                  transition: "transform 0.3s",
+                  "&:hover": { transform: "scale(1.05)" },
                 }}
               />
             </Box>
