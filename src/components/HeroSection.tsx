@@ -5,7 +5,6 @@ import { Player } from "@lottiefiles/react-lottie-player";
 import Meditation from "./../assets/home_images/Meditation.json";
 import { useNavigate } from "react-router-dom";
 
-// ✅ Counter animation component
 type CountUpProps = {
   from: number;
   to: number;
@@ -32,7 +31,7 @@ export default function HeroSection() {
   const navigate = useNavigate();
 
   const handleKnowMore = () => {
-    navigate("/knowmore");
+    navigate("/knowmorebutton");
   };
 
   return (

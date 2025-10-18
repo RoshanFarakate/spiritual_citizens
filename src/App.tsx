@@ -8,15 +8,14 @@ import HeroSection from './components/HeroSection';
 import ProfileAndTestimonials from './pages/Testimonails';
 import ImageCarousel from './pages/ImageCarousel';
 import KnowMore from './pages/KnowMore';
+import KnowMoreButton from "./pages/KnowMoreButton";
+import Home from "./pages/Home";
 
 function App() {
   return (
     <Router>
       <Navbar />
-
-      {/* ✅ Define Routes here */}
       <Routes>
-        {/* Main Home Page Route */}
         <Route
           path="/"
           element={
@@ -29,7 +28,8 @@ function App() {
             </>
           }
         />
-
+        <Route path="/KnowMoreButton" element={<KnowMoreButton />}/>
+          <Route path="/home" element={<Home />} />
         {/* ✅ Know More Page */}
         <Route path="/knowmore" element={<KnowMore />} />
         

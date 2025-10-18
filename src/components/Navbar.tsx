@@ -8,12 +8,14 @@ import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import MenuIcon from "@mui/icons-material/Menu";
 import NavBarLogo from "../assets/home_images/navbar_logo.png";
+import { useNavigate } from "react-router-dom";
 
 const navItems = ["Home", "About", "Offerings", "Testimonials", "Contact"];
 
 export default function Navbar() {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
 
+  const navigate = useNavigate();
   const handleMenuOpen = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
   };
@@ -55,7 +57,11 @@ export default function Navbar() {
                 src={NavBarLogo}
                 alt="Spiritual Citizens"
                 style={{ height: "40px", cursor: "pointer" }}
-                onClick={() => handleScroll("home")} // 👈 Logo scrolls to top too
+                onClick={() => {
+                  navigate("/");
+                  handleScroll("home");
+                }}
+
               />
             </Box>
 
