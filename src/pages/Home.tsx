@@ -1,7 +1,7 @@
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 // import Hero from './Hero'
-import Testimonials from "./Testimonails";
+import TestimonialsSection from "./TestimonialsSection";
 import ImageCarousel from "./ImageCarousel";
 import Offerings from "./CarouselPlaceholder";
 import HeroSection from "../components/HeroSection";
@@ -26,7 +26,7 @@ const Home = () => {
       </Box>
       <ImageCarousel />
 
-      <Testimonials />
+      <TestimonialsSection />
       <AboutSection />
       <Footer />
     </>

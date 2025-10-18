@@ -3,13 +3,16 @@ import './index.css';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import CarouselPlaceholder from './pages/CarouselPlaceholder';
-import AboutSection from './components/AboutSection';
 import HeroSection from './components/HeroSection';
-import ProfileAndTestimonials from './pages/Testimonails';
+// import ProfileAndTestimonials from './pages/Testimonails';
 import ImageCarousel from './pages/ImageCarousel';
 import KnowMore from './pages/KnowMore';
 import KnowMoreButton from "./pages/KnowMoreButton";
 import Home from "./pages/Home";
+import BhupinderProfile from "./pages/BhupinderProfile";
+import TestimonialsSection from "./pages/TestimonialsSection";
+import WhyChooseUs from "./pages/WhyChooseUs";
+import YogaSection from "./pages/YogaSection";
 
 function App() {
   return (
@@ -23,8 +26,12 @@ function App() {
               <HeroSection />
               <CarouselPlaceholder />
               <ImageCarousel />
-              <ProfileAndTestimonials />
-              <AboutSection />
+              {/* <ProfileAndTestimonials /> */}
+              <BhupinderProfile/>
+              <TestimonialsSection/>
+              {/* <AboutSection /> */}
+              <YogaSection/>
+              <WhyChooseUs/>
             </>
           }
         />
