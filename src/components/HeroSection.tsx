@@ -3,6 +3,7 @@ import { Box, Button, Container, Stack, Typography } from "@mui/material";
 import { animate, motion, useMotionValue } from "framer-motion";
 import { Player } from "@lottiefiles/react-lottie-player";
 import Meditation from "./../assets/home_images/Meditation.json";
+import YogaVideo from "./../assets/home_images/3422946-hd_1906_1080_30fps.mp4"; // ✅ Import your local video
 import { useNavigate } from "react-router-dom";
 
 // ✅ Counter animation component
@@ -45,8 +46,29 @@ export default function HeroSection() {
         mt: 0,
       }}
     >
+      {/* ✅ Background Yoga Video Layer */}
+      <Box
+        component="video"
+        src={YogaVideo} // ✅ Using your imported local video
+        autoPlay
+        loop
+        muted
+        playsInline
+        sx={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          opacity: 0.18,
+          filter: "blur(2px) brightness(1.1)",
+          zIndex: 0,
+        }}
+      />
+
       {/* ================= HERO SECTION ================= */}
-      <Container maxWidth={false} disableGutters>
+      <Container maxWidth={false} disableGutters sx={{ position: "relative", zIndex: 1 }}>
         <Stack
           direction={{ xs: "column", md: "row" }}
           alignItems="center"
@@ -69,7 +91,6 @@ export default function HeroSection() {
             </Typography>
 
             <Stack direction="row" spacing={2} sx={{ mt: 3, mb: { xs: 8, md: 10 } }}>
-              {/* ✅ "Know More" navigates to KnowMore page */}
               <Button
                 variant="contained"
                 onClick={handleKnowMore}
