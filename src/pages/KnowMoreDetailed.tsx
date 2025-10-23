@@ -26,13 +26,12 @@ const KnowMoreDetailed: React.FC<KnowMoreDetailedProps> = ({
         boxShadow: 4,
         display: 'flex',
         flexDirection: { xs: 'column', md: 'row' },
-        alignItems: 'stretch', // keeps both sides vertically aligned
+        alignItems: 'stretch',
         justifyContent: 'space-between',
         gap: { xs: 4, sm: 5, md: 8 },
         transition: 'all 0.3s ease-in-out',
       }}
     >
-      {/* Left Side — YouTube Video */}
       <Box
         sx={{
           flex: 1,

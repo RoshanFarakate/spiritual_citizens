@@ -3,7 +3,7 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination, Navigation } from "swiper/modules";
 import StarIcon from "@mui/icons-material/Star";
 import StarBorderIcon from "@mui/icons-material/StarBorder";
-import { motion } from "framer-motion";
+// import { motion } from "framer-motion";
 
 import "swiper/css";
 import "swiper/css/navigation";

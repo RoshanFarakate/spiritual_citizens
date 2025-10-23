@@ -32,7 +32,7 @@ export default function HeroSection() {
   const navigate = useNavigate();
 
   const handleKnowMore = () => {
-    navigate("/knowmorebutton");
+    navigate("/KnowMoreSpiritualCitizens");
   };
 
   return (
@@ -67,7 +67,11 @@ export default function HeroSection() {
       />
 
       {/* ================= HERO SECTION ================= */}
-      <Container maxWidth={false} disableGutters sx={{ position: "relative", zIndex: 1 }}>
+      <Container
+        maxWidth={false}
+        disableGutters
+        sx={{ position: "relative", zIndex: 1 }}
+      >
         <Stack
           direction={{ xs: "column", md: "row" }}
           alignItems="center"
@@ -81,7 +85,12 @@ export default function HeroSection() {
         >
           {/* ---------- LEFT CONTENT ---------- */}
           <Box flex={1}>
-            <Typography variant="h3" component="h1" fontWeight="bold" gutterBottom>
+            <Typography
+              variant="h3"
+              component="h1"
+              fontWeight="bold"
+              gutterBottom
+            >
               Where Movement <br /> Meets Mindfulness
             </Typography>
 
@@ -89,7 +98,11 @@ export default function HeroSection() {
               Begin the journey inward. Virtue over strength.
             </Typography>
 
-            <Stack direction="row" spacing={2} sx={{ mt: 3, mb: { xs: 8, md: 10 } }}>
+            <Stack
+              direction="row"
+              spacing={2}
+              sx={{ mt: 3, mb: { xs: 8, md: 10 } }}
+            >
               <Button
                 variant="contained"
                 onClick={handleKnowMore}
@@ -109,6 +122,9 @@ export default function HeroSection() {
                   backgroundColor: "orange",
                   "&:hover": { backgroundColor: "darkorange" },
                 }}
+                onClick={() =>
+                  window.open("https://tidycal.com/bhupinderkumar", "_blank")
+                }
               >
                 Book a Session
               </Button>
@@ -325,22 +341,25 @@ export default function HeroSection() {
                 textAlign: "justify",
               }}
             >
-              At Spiritual Citizen, we believe that true transformation begins when the
-              body and mind move in harmony. Our vision is rooted in the understanding
-              that movement — when guided by awareness — becomes a sacred practice, not
-              just of physical strength, but of inner clarity, balance, and purpose.
+              At Spiritual Citizen, we believe that true transformation begins
+              when the body and mind move in harmony. Our vision is rooted in
+              the understanding that movement — when guided by awareness —
+              becomes a sacred practice, not just of physical strength, but of
+              inner clarity, balance, and purpose.
               <br />
-              We are more than a yoga space or a coaching platform. We are a community
-              for those who seek to live consciously, where breath becomes a guide, and
-              each step forward is aligned with deeper intention. Through a blend of
-              yoga, holistic health coaching, and immersive workshops, we help
-              individuals reconnect with their inner wisdom, awaken their spiritual
-              path, and embody a lifestyle of presence and vitality.
+              We are more than a yoga space or a coaching platform. We are a
+              community for those who seek to live consciously, where breath
+              becomes a guide, and each step forward is aligned with deeper
+              intention. Through a blend of yoga, holistic health coaching, and
+              immersive workshops, we help individuals reconnect with their
+              inner wisdom, awaken their spiritual path, and embody a lifestyle
+              of presence and vitality.
               <br />
-              In a fast-paced world, mindfulness is a revolution and movement is its
-              rhythm. Whether you're beginning your journey or deepening your practice,
-              Spiritual Citizen invites you to explore the powerful intersection of
-              motion and meditation, strength and softness, the self and the spirit.
+              In a fast-paced world, mindfulness is a revolution and movement is
+              its rhythm. Whether you're beginning your journey or deepening
+              your practice, Spiritual Citizen invites you to explore the
+              powerful intersection of motion and meditation, strength and
+              softness, the self and the spirit.
               <b> Come as you are. Leave as who you truly are.</b>
             </Typography>
           </motion.div>

@@ -35,10 +35,12 @@ function App() {
             </>
           }
         />
-        <Route path="/KnowMoreButton" element={<KnowMoreButton />}/>
-          <Route path="/home" element={<Home />} />
-        {/* ✅ Know More Page */}
+        <Route path="/KnowMoreSpiritualCitizens" element={<KnowMoreButton />}/>
+        <Route path="/home" element={<Home />} />
         <Route path="/knowmore" element={<KnowMore />} />
+        <Route path="/yogasection" element={<YogaSection />} />
+        <Route path="/whychooseus" element={<WhyChooseUs />} />
+        <Route path="/testimonialsection" element={<TestimonialsSection />} />
         
       </Routes>
 
