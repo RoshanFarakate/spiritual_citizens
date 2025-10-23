@@ -1,24 +1,21 @@
 import React from "react";
-import { Box, Typography } from "@mui/material"; 
+import { Box, Typography } from "@mui/material";
+import { useNavigate } from "react-router-dom"; // ✅ Navigation hook
 
-// worshop
-import OfferingOne from "../assets/offerings_images/offering_one.png"; 
+// workshop
+import OfferingOne from "../assets/offerings_images/offering_one.png";
 // yoga
 import OfferingTwo from "../assets/offerings_images/offering_two.png";
 // health coaching
 import OfferingThree from "../assets/offerings_images/offering_three.png";
 
 const CarouselPlaceholder = () => {
-  const handleClick = (label: string) => {
-    let sectionId = "";
-    if (label === "WORKSHOPS") sectionId = "workshops-section";
-    else if (label === "YOGA") sectionId = "yoga-section";
-    else sectionId = "health-coaching-section";
+  const navigate = useNavigate();
 
-    const section = document.getElementById(sectionId);
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth" });
-    }
+  const handleClick = (label: string) => {
+    if (label === "WORKSHOPS") navigate("/workshops");
+    else if (label === "YOGA") navigate("/yoga");
+    else navigate("/health-coaching");
   };
 
   return (
@@ -79,7 +76,7 @@ const CarouselPlaceholder = () => {
             left: "22.8vw",
             width: "54.3vw",
             color: "#FFF",
-            fontFamily: "'Playfair Display', serif",
+            fontFamily: "'EB Garamond', serif",
             fontWeight: 800,
             fontSize: "clamp(18px, 4.9vw, 70px)",
             textAlign: "center",
@@ -96,7 +93,7 @@ const CarouselPlaceholder = () => {
             left: "29.8vw",
             width: "45.1vw",
             color: "#FFF",
-            fontFamily: "'Outfit', sans-serif",
+            fontFamily: "'General Sans', sans-serif",
             fontWeight: 700,
             fontSize: "clamp(14px, 2.8vw, 36px)",
             textAlign: "center",
@@ -233,7 +230,6 @@ const CarouselPlaceholder = () => {
               gap: "3vw",
             }}
           >
-            {/* Dome */}
             <Box
               sx={{
                 width: "65vw",
@@ -263,7 +259,7 @@ const CarouselPlaceholder = () => {
             <Typography
               sx={{
                 color: "#FFF",
-                fontFamily: "'Playfair Display', serif",
+                  fontFamily: "'EB Garamond', serif",
                 fontWeight: 900,
                 fontSize: "5vw",
                 textAlign: "center",

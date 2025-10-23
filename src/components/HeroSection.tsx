@@ -3,7 +3,7 @@ import { Box, Button, Container, Stack, Typography } from "@mui/material";
 import { animate, motion, useMotionValue } from "framer-motion";
 import { Player } from "@lottiefiles/react-lottie-player";
 import Meditation from "./../assets/home_images/Meditation.json";
-import YogaVideo from "./../assets/home_images/3422946-hd_1906_1080_30fps.mp4"; // ✅ Import your local video
+import YogaVideo from "./../assets/home_images/3422946-hd_1906_1080_30fps.mp4";
 import { useNavigate } from "react-router-dom";
 
 // ✅ Counter animation component
@@ -33,7 +33,7 @@ export default function HeroSection() {
   const navigate = useNavigate();
 
   const handleKnowMore = () => {
-    navigate("/knowmore");
+    navigate("/KnowMoreSpiritualCitizens");
   };
 
   return (
@@ -46,10 +46,10 @@ export default function HeroSection() {
         mt: 0,
       }}
     >
-      {/* ✅ Background Yoga Video Layer */}
+      {/* ✅ Background Yoga Video */}
       <Box
         component="video"
-        src={YogaVideo} // ✅ Using your imported local video
+        src={YogaVideo}
         autoPlay
         loop
         muted
@@ -68,7 +68,11 @@ export default function HeroSection() {
       />
 
       {/* ================= HERO SECTION ================= */}
-      <Container maxWidth={false} disableGutters sx={{ position: "relative", zIndex: 1 }}>
+      <Container
+        maxWidth={false}
+        disableGutters
+        sx={{ position: "relative", zIndex: 1 }}
+      >
         <Stack
           direction={{ xs: "column", md: "row" }}
           alignItems="center"
@@ -82,15 +86,44 @@ export default function HeroSection() {
         >
           {/* ---------- LEFT CONTENT ---------- */}
           <Box flex={1}>
-            <Typography variant="h3" component="h1" fontWeight="bold" gutterBottom>
-              Where Movement <br /> Meets Mindfulness
-            </Typography>
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1 }}
+            >
+              <Typography
+                variant="h3"
+                component="h1"
+                fontWeight="bold"
+                gutterBottom
+                sx={{
+                  fontFamily: "'EB Garamond', serif", // ✅ Garamond font
+                  fontSize: { xs: "2rem", md: "3rem", lg: "3.5rem" },
+                  lineHeight: 1.2,
+                }}
+              >
+                Where Movement <br /> Meets Mindfulness
+              </Typography>
 
-            <Typography variant="body1" color="text.secondary" gutterBottom>
-              Begin the journey inward. Virtue over strength.
-            </Typography>
+              <Typography
+                variant="body1"
+                color="text.secondary"
+                gutterBottom
+                sx={{
+                  fontFamily: "'General Sans', sans-serif", // ✅ General Sans font
+                  fontSize: { xs: "1rem", md: "1.25rem" },
+                  mt: 1,
+                }}
+              >
+                Begin the journey inward. Virtue over strength.
+              </Typography>
+            </motion.div>
 
-            <Stack direction="row" spacing={2} sx={{ mt: 3, mb: { xs: 8, md: 10 } }}>
+            <Stack
+              direction="row"
+              spacing={2}
+              sx={{ mt: 3, mb: { xs: 8, md: 10 } }}
+            >
               <Button
                 variant="contained"
                 onClick={handleKnowMore}
@@ -158,6 +191,7 @@ export default function HeroSection() {
           right: "50%",
           ml: "-50vw",
           zIndex: 0,
+          fontFamily: "'EB Garamond', serif",
         }}
       >
         <Box sx={{ py: 10 }}>
@@ -167,6 +201,8 @@ export default function HeroSection() {
               justifyContent={{ xs: "center", md: "flex-start" }}
               alignItems="center"
               spacing={6}
+              
+
               sx={{ px: { xs: 2, md: 6 } }}
             >
               {/* --- Years of Experience --- */}
@@ -264,10 +300,11 @@ export default function HeroSection() {
           disableGutters
           sx={{ position: "relative", px: { xs: 2, md: 6 } }}
         >
+          {/* SPIRITUAL */}
           <motion.div
-            initial={{ opacity: 0, y: -50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            initial={{ opacity: 0, scale: 0.9, y: -50 }}
+            whileInView={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 1 }}
             viewport={{ once: true }}
           >
             <Typography
@@ -281,16 +318,18 @@ export default function HeroSection() {
                 letterSpacing: "0.1em",
                 lineHeight: 1,
                 whiteSpace: "nowrap",
+                fontFamily: "'EB Garamond', serif", // ✅ Garamond
               }}
             >
               Spiritual
             </Typography>
           </motion.div>
 
+          {/* CITIZENS */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 1, delay: 0.3 }}
             viewport={{ once: true }}
           >
             <Typography
@@ -303,12 +342,14 @@ export default function HeroSection() {
                 textAlign: "center",
                 fontSize: { xs: "3.5rem", md: "6rem", lg: "8rem" },
                 letterSpacing: "0.1em",
+                fontFamily: "'EB Garamond', serif", // ✅ Garamond
               }}
             >
               Citizens
             </Typography>
           </motion.div>
 
+          {/* DESCRIPTION */}
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -324,6 +365,7 @@ export default function HeroSection() {
                 margin: "0 auto",
                 lineHeight: 1.8,
                 textAlign: "justify",
+                fontFamily: "'General Sans', sans-serif", // ✅ General Sans
               }}
             >
               At Spiritual Citizen, we believe that true transformation begins when the

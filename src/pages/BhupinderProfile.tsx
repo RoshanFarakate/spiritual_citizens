@@ -40,11 +40,11 @@ const BhupinderProfile = () => {
             <Typography
               variant="h2"
               sx={{
-                fontFamily: "'Playfair Display', serif",
                 fontWeight: 800,
                 fontSize: { xs: "1.8rem", md: "3rem" },
                 color: "#fcfcfc",
                 mb: 2,
+                fontFamily: "'EB Garamond', serif",
               }}
             >
               Bhupinder Kumar
@@ -54,7 +54,7 @@ const BhupinderProfile = () => {
           <Typography
             variant="h5"
             sx={{
-              fontFamily: "'Outfit', sans-serif",
+              fontFamily: "'EB Garamond', serif",
               fontSize: { xs: "18px", md: "22px" },
               color: "#2e3b88",
               mb: 3,
@@ -77,7 +77,7 @@ const BhupinderProfile = () => {
 
           <Typography
             sx={{
-              fontFamily: "'Outfit', sans-serif",
+              fontFamily: "'General Sans', sans-serif",
               fontSize: { xs: "16px", md: "18px" },
               lineHeight: 1.6,
               color: "#1c0e33",
@@ -91,7 +91,7 @@ const BhupinderProfile = () => {
 
           <Typography
             sx={{
-              fontFamily: "'Outfit', sans-serif",
+              fontFamily: "'General Sans', sans-serif",
               fontSize: { xs: "16px", md: "18px" },
               lineHeight: 1.6,
               color: "#1c0e33",

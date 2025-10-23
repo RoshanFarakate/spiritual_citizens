@@ -12,41 +12,40 @@ import "swiper/css/pagination";
 import PersonAvatar from "../assets/testimonails_assets/Person_avatar.png";
 import Person2 from "../assets/testimonails_assets/Person2.jpeg";
 import Person3 from "../assets/testimonails_assets/Person3.jpg";
+import Person4 from "../assets/testimonails_assets/testimonial_four.png"
 
 const testimonials = [
   {
     name: "Dolly",
     profession: "Workshop Participant",
-    feedback:
-      "The workshop was engaging and deeply insightful. The clay pot activity was truly symbolic and beautiful.",
+    feedback:"The workshop on Saturday was v engaging informative involving and everyone participated as they were given the opportunity to express their views. I liked that each table collaborated with their teams throughout the workshop to be the best. The blindfold walk for trust was an interesting concept. And finally the clay pot had such high significance to the topic was simply amazing. It totally put everything in perspective that there is a higher energy in the universe creating and sustaining us. Did I get this right",
     rating: 5,
   },
   {
     name: "ASHOK HARBHAJANKA",
     profession: "Wellness Enthusiast",
-    feedback:
-      "Bhupinder’s stories and teachings inspire me daily. His perspective brings calm and clarity.",
+    feedback:"There is no need to tell anyone anything about yoga today. Not only we Indians but now the whole world knows about its benefits. What is said about yoga that it keeps both body and mind healthy is 100 percent true. I am saying this because Bhupendra Guru ji has been teaching us yoga for the last three years. In his presence, we got a lot of help in understanding the depths of Yoga and it. Pranayama increases the dimension of our prana while asanas make our body easier for everyday life. Dhyana mudra helps us to contact God. Everyone should do yoga because yoga is a mirror to see oneself from within..",
     rating: 4,
   },
+   {
+  name: "Renu Mallhi",
+  profession: "Education Professional",
+  feedback:
+    "The 'Who Am I' workshop was truly touching, thought-provoking, and transformative. It offered a beautiful blend of emotional depth and self-discovery, leaving a lasting impact on everyone who attended. Heartfelt thanks to all the dedicated volunteers for their seamless support, and special gratitude to Bhupinder Kumar ji for his wise and compassionate guidance. We should definitely consider organizing this workshop for children as well, to help them understand their roots and value their families from an early age. A truly memorable and meaningful experience.",
+  rating: 5,
+},
+
   {
-    name: "Renu Mallhi",
-    profession: "Education Professional",
+    name: "Dr Sapna",
+    profession: "Ophthalmologist (Shillong Medical College India)",
     feedback:
-      "The 'Who Am I' workshop was touching and transformative — truly a path of self-discovery.",
-    rating: 5,
-  },
-  {
-    name: "Arjun Sharma",
-    profession: "Yoga Practitioner",
-    feedback:
-      "This was one of the best spiritual experiences of my life. It gave me clarity and inner peace.",
+      "Miraculously I recovered from my ailments and I developed a strong faith in Yogasanas. 20 years later, I had become stiff and had developed different ailments. Fate led me to this yoga asanas teacher who taught with infinite patience and perseverance each day as I slowly regained my flexibility, strength and mental peace. I became in sync with the universe and as its energies flow through me, I live every moment of my life joyously. Doing yoga asanas is the only proven way of healing the mind. I am an ophthalmologist and a creative writer with a love for fitness. I am blessed to be under the guidance of Sir Bhupinder Singh",
     rating: 4.5,
   },
   {
-    name: "Priya K",
-    profession: "Mindfulness Learner",
-    feedback:
-      "I loved the mindful practices shared in the session. They are practical and easy to integrate into daily life.",
+    name: "Sanjana Desai",
+    profession: "Business Women (Ahemdabad, India)",
+    feedback:"I had the opportunity to attend 3 day workshop on Self Discovery which was designed and anchored by Mr Bhupinder Kumar. It was truly a wonderful experience to know “who am I “ and impacted my life towards my spiritual elevation. Even after the workshop he is kind enough to be accessible to me and he keeps guiding me …whenever I am in duality or doubts . Strongly Recommend his workshop for improving one”s interpersonal relationships and consciousness elevation. He is great Yoga mentor",
     rating: 5,
   },
 ];
@@ -67,6 +66,8 @@ const TestimonialsSection = () => {
         return Person2;
       case "ASHOK HARBHAJANKA":
         return Person3;
+      case "Sanjana Desai"  :
+        return Person4;
       default:
         return PersonAvatar;
     }
@@ -78,6 +79,7 @@ const TestimonialsSection = () => {
         <Typography
           variant="h3"
           sx={{
+            fontFamily: "'EB Garamond', serif",
             textAlign: "center",
             fontWeight: 700,
             color: "#fff",
@@ -92,6 +94,7 @@ const TestimonialsSection = () => {
           <Typography
             component="span"
             sx={{
+              fontFamily: "'General Sans', sans-serif",
               display: "block",
               fontWeight: 400,
               fontSize: { xs: "1rem", md: "1.2rem" },
