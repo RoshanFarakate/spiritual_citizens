@@ -5,38 +5,38 @@ import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
 import HomeIcon from "@mui/icons-material/Home";
 import PersonIcon from "@mui/icons-material/Person";
 import LocalDrinkIcon from "@mui/icons-material/LocalDrink";
-
-// ✅ Yoga image placed above heading (update this path)
 import YogaPose from "../assets/information_images/Yogapose.png"; // 🧘 replace with your actual yoga image
 
 const WhyChooseUs: React.FC = () => {
+  const darkBlue = "#0d47a1"; // 🌊 Consistent dark blue color
+
   const items = [
     {
-      icon: <FitnessCenterIcon sx={{ fontSize: 60, color: "#1976d2" }} />,
+      icon: <FitnessCenterIcon sx={{ fontSize: 60, color: darkBlue }} />,
       title: "No need for equipment",
     },
     {
-      icon: <EmojiEventsIcon sx={{ fontSize: 60, color: "#1976d2" }} />,
-      title: "Best Coaches & champions",
+      icon: <EmojiEventsIcon sx={{ fontSize: 60, color: darkBlue }} />,
+      title: "Best Coaches & Champions",
     },
     {
-      icon: <HomeIcon sx={{ fontSize: 60, color: "#1976d2" }} />,
+      icon: <HomeIcon sx={{ fontSize: 60, color: darkBlue }} />,
       title: "Work out in total privacy",
     },
     {
-      icon: <PersonIcon sx={{ fontSize: 60, color: "#1976d2" }} />,
-      title: "Young certified trainers",
+      icon: <PersonIcon sx={{ fontSize: 60, color: darkBlue }} />,
+      title: "Young Certified Trainers",
     },
     {
-      icon: <LocalDrinkIcon sx={{ fontSize: 60, color: "#1976d2" }} />,
-      title: "Sports nutrition & Diet advice",
+      icon: <LocalDrinkIcon sx={{ fontSize: 60, color: darkBlue }} />,
+      title: "Sports Nutrition & Diet Advice",
     },
   ];
 
   return (
     <Box
       sx={{
-        py: 6, // reduced section padding
+        py: 8,
         backgroundColor: "#f7faff",
         textAlign: "center",
       }}
@@ -50,50 +50,55 @@ const WhyChooseUs: React.FC = () => {
           width: { xs: 150, sm: 200, md: 230 },
           height: "auto",
           mx: "auto",
-          mb: 0.5, // ⬅ reduced bottom margin from 1.5 → 0.5
-          mt: -1,  // pulls the image slightly closer to heading
+          mb: 1,
+          mt: -1,
         }}
       />
 
-      {/* Section Heading */}
+      {/* Section Headings */}
       <Typography
         variant="h4"
         sx={{
-          fontFamily: "Playfair Display, serif",
-          fontWeight: "bold",
-          mb: 0.5, // tightened
-          color: "#0d47a1",
+          fontFamily: "'EB Garamond', serif",
+          fontWeight: 700,
+          color: darkBlue,
+          mb: 0.5,
         }}
       >
-        Why choose
+        Why Choose
       </Typography>
 
       <Typography
         variant="h4"
         sx={{
-          fontFamily: "Playfair Display, serif",
-          mb: 1.5,
-          color: "#0d47a1",
+          fontFamily: "'EB Garamond', serif",
+          fontWeight: 700,
+          color: darkBlue,
+          mb: 2,
         }}
       >
-        Trained Yoga Teachers from us
+        Trained Yoga Teachers From Us
       </Typography>
 
       <Typography
         variant="body1"
         sx={{
+          fontFamily: "'General Sans', sans-serif",
           color: "#555",
           maxWidth: 700,
           mx: "auto",
-          mb: 5,
+          mb: 6,
           px: 2,
+          lineHeight: 1.6,
         }}
       >
         If you are serious about improving your fitness, then hiring a personal
-        fitness trainer is a great investment.
+        fitness trainer is a great investment. Our trainers are not only experts
+        in yoga but are dedicated to helping you reach your physical and mental
+        wellness goals.
       </Typography>
 
-      {/* Horizontal Items */}
+      {/* 🌟 Horizontal Feature Icons */}
       <Container>
         <Stack
           direction={{ xs: "column", md: "row" }}
@@ -106,14 +111,21 @@ const WhyChooseUs: React.FC = () => {
             <Box
               key={index}
               textAlign="center"
-              sx={{ width: { xs: "100%", md: "auto" } }}
+              sx={{
+                width: { xs: "100%", sm: "auto" },
+                transition: "transform 0.3s ease, box-shadow 0.3s ease",
+                "&:hover": {
+                  transform: "translateY(-6px)",
+                  boxShadow: "0 6px 15px rgba(13, 71, 161, 0.2)",
+                },
+              }}
             >
               <Box>{item.icon}</Box>
               <Typography
                 variant="subtitle1"
                 sx={{
-                  mt: 1,
-                  fontWeight: 500,
+                  mt: 1.5,
+                  fontWeight: 600,
                   color: "#222",
                   fontFamily: "Georgia, serif",
                 }}

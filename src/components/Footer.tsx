@@ -8,28 +8,6 @@ import SocialLinksArrow from "../assets/contact_us_images/Social_Links_Arrow.png
 const Footer: React.FC = () => {
   return (
     <>
-      {/* 🌍 New York Map Section */}
-      <Box
-        sx={{
-          width: "100%",
-          height: { xs: "200px", md: "320px" },
-          overflow: "hidden",
-          borderTop: "4px solid #fff",
-          borderBottom: "4px solid #fff",
-        }}
-      >
-        <iframe
-          title="New York City Map"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193571.43833193356!2d-74.11808690298832!3d40.705825444961664!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xdee78c171ac07cf2!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2sin!4v1696854788993!5m2!1sen!2sin"
-          width="100%"
-          height="100%"
-          style={{ border: 0 }}
-          allowFullScreen
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        ></iframe>
-      </Box>
-
       {/* 🦋 Footer Section */}
       <Box
         sx={{
@@ -120,7 +98,10 @@ const Footer: React.FC = () => {
                 />
               </Box>
 
+              {/* 📧 Clickable Email */}
               <Typography
+                component="a"
+                href="mailto:info@bhupinderkumar.com"
                 sx={{
                   fontSize: { xs: "18px", sm: "20px", md: "24px" },
                   fontFamily: "Outfit",
@@ -128,6 +109,8 @@ const Footer: React.FC = () => {
                   textAlign: { xs: "center", md: "left" },
                   wordBreak: "break-word",
                   maxWidth: "298px",
+                  textDecoration: "none",
+                  "&:hover": { textDecoration: "underline" },
                 }}
               >
                 info@bhupinderkumar.com
@@ -196,14 +179,43 @@ const Footer: React.FC = () => {
                   gap: 1.5,
                 }}
               >
-                {["Instagram", "LinkedIn", "Twitter", "Email"].map((label) => (
+                {[
+                  {
+                    label: "YouTube",
+                    url: "https://youtube.com/@spiritualcitizens-nj1mu?si=MUwH0ExmupJzOECU",
+                  },
+                  {
+                    label: "LinkedIn",
+                    url: "http://linkedin.com/in/bhupinder-kumar-276399169",
+                  },
+                  {
+                    label: "Facebook",
+                    url: "https://www.facebook.com/share/17ZFdYJo95/?mibextid=wwXIfr",
+                  },
+                  {
+                    label: "Email",
+                    url: "info@bhupinderkumar.com",
+                  },
+                ].map(({ label, url }) => (
                   <Stack
                     key={label}
                     direction="row"
                     spacing={1}
                     alignItems="center"
                   >
-                    <Typography variant="body2">{label}</Typography>
+                    <Typography
+                      component="a"
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      sx={{
+                        color: "white",
+                        textDecoration: "none",
+                        "&:hover": { textDecoration: "underline" },
+                      }}
+                    >
+                      {label}
+                    </Typography>
                     <Box
                       component="img"
                       src={SocialLinksArrow}

@@ -1,35 +1,37 @@
 import * as React from "react";
-import AppBar from "@mui/material/AppBar";
-import Box from "@mui/material/Box";
-import Toolbar from "@mui/material/Toolbar";
-import Button from "@mui/material/Button";
-import IconButton from "@mui/material/IconButton";
-import Menu from "@mui/material/Menu";
-import MenuItem from "@mui/material/MenuItem";
+import {
+  AppBar,
+  Box,
+  Toolbar,
+  Button,
+  IconButton,
+  Menu,
+  MenuItem,
+} from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
+import { Link as ScrollLink, animateScroll as scroll } from "react-scroll";
 import NavBarLogo from "../assets/home_images/navbar_logo.png";
 import { useNavigate } from "react-router-dom";
 
-const navItems = ["Home", "About", "Offerings", "Testimonials", "Contact"];
+const navItems = [
+  { label: "Home", path: "home" },
+  { label: "About", path: "about" },
+  { label: "Offerings", path: "offerings" },
+  { label: "Gallery", path: "gallery" },
+  { label: "Testimonials", path: "testimonials" },
+  { label: "Contact", path: "contact" },
+];
 
 export default function Navbar() {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
 
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
   const handleMenuOpen = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
   };
 
   const handleMenuClose = () => {
     setAnchorEl(null);
-  };
-
-  // ✅ Smooth scroll handler
-  const handleScroll = (id: string) => {
-    const section = document.getElementById(id);
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth" });
-    }
   };
 
   return (
@@ -51,23 +53,24 @@ export default function Navbar() {
           }}
         >
           <Toolbar disableGutters>
-            {/* Left: Logo */}
+            {/* Logo */}
             <Box sx={{ display: "flex", alignItems: "center" }}>
               <img
                 src={NavBarLogo}
                 alt="Spiritual Citizens"
                 style={{ height: "40px", cursor: "pointer" }}
-                onClick={() => {
-                  navigate("/");
-                  handleScroll("home");
-                }}
+                // onClick={() => {
+                //   navigate("/");
+                //   handleScroll("home");
+                // }}
 
+                onClick={() => scroll.scrollToTop({ smooth: true })}
               />
             </Box>
 
             <Box sx={{ flexGrow: 1 }} />
 
-            {/* ✅ Desktop Nav */}
+            {/* Desktop Nav */}
             <Box
               sx={{
                 display: { xs: "none", md: "flex" },
@@ -76,25 +79,46 @@ export default function Navbar() {
                 alignItems: "center",
               }}
             >
-              {navItems.map((item) => (
-                <Button
-                  key={item}
-                  onClick={() => {
-                    handleMenuClose();
-                    handleScroll(item.toLowerCase()); // 👈 Scroll based on id
-                  }}
-                  sx={{
-                    color: "hsla(0, 43%, 3%, 1)",
-                    fontWeight: 500,
-                    textTransform: "none",
-                  }}
-                >
-                  {item}
-                </Button>
-              ))}
+              {navItems.map((item) =>
+                item.label === "Contact" ? (
+                  <Button
+                    key={item.label}
+                    onClick={() => {
+                      scroll.scrollToBottom({ smooth: true, duration: 600 });
+                      handleMenuClose();
+                    }}
+                    sx={{
+                      color: "hsla(0, 43%, 3%, 1)",
+                      fontWeight: 500,
+                      textTransform: "none",
+                    }}
+                  >
+                    {item.label}
+                  </Button>
+                ) : (
+                  <ScrollLink
+                    key={item.label}
+                    to={item.path}
+                    smooth={true}
+                    duration={600}
+                    offset={-80}
+                    onClick={handleMenuClose}
+                  >
+                    <Button
+                      sx={{
+                        color: "hsla(0, 43%, 3%, 1)",
+                        fontWeight: 500,
+                        textTransform: "none",
+                      }}
+                    >
+                      {item.label}
+                    </Button>
+                  </ScrollLink>
+                )
+              )}
             </Box>
 
-            {/* ✅ Mobile Nav */}
+            {/* Mobile Nav */}
             <Box sx={{ display: { xs: "flex", md: "none" } }}>
               <IconButton
                 size="large"
@@ -105,6 +129,7 @@ export default function Navbar() {
               >
                 <MenuIcon sx={{ color: "hsla(0, 43%, 3%, 1)" }} />
               </IconButton>
+
               <Menu
                 anchorEl={anchorEl}
                 open={Boolean(anchorEl)}
@@ -117,24 +142,37 @@ export default function Navbar() {
                   },
                 }}
               >
-                {navItems.map((item) => (
-                  <MenuItem
-                    key={item}
-                    onClick={() => {
-                      handleMenuClose();
-                      handleScroll(item.toLowerCase());
-                    }}
-                  >
-                    {item}
-                  </MenuItem>
-                ))}
+                {navItems.map((item) =>
+                  item.label === "Contact" ? (
+                    <MenuItem
+                      key={item.label}
+                      onClick={() => {
+                        scroll.scrollToBottom({ smooth: true, duration: 600 });
+                        handleMenuClose();
+                      }}
+                    >
+                      {item.label}
+                    </MenuItem>
+                  ) : (
+                    <MenuItem key={item.label} onClick={handleMenuClose}>
+                      <ScrollLink
+                        to={item.path}
+                        smooth={true}
+                        duration={600}
+                        offset={-80}
+                      >
+                        {item.label}
+                      </ScrollLink>
+                    </MenuItem>
+                  )
+                )}
               </Menu>
             </Box>
           </Toolbar>
         </Box>
       </AppBar>
 
-      {/* Spacer to prevent overlap */}
+      {/* Spacer */}
       <Toolbar />
     </>
   );
