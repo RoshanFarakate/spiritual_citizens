@@ -11,7 +11,7 @@ import {
 import MenuIcon from "@mui/icons-material/Menu";
 import { Link as ScrollLink, animateScroll as scroll } from "react-scroll";
 import NavBarLogo from "../assets/home_images/navbar_logo.png";
-import { useNavigate } from "react-router-dom";
+// import { useNavigate } from "react-router-dom";
 
 const navItems = [
   { label: "Home", path: "home" },

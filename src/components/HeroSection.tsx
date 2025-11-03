@@ -85,16 +85,6 @@ export default function HeroSection() {
         >
           {/* ---------- LEFT CONTENT ---------- */}
           <Box flex={1}>
-<<<<<<< HEAD
-            <Typography
-              variant="h3"
-              component="h1"
-              fontWeight="bold"
-              gutterBottom
-            >
-              Where Movement <br /> Meets Mindfulness
-            </Typography>
-=======
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -113,7 +103,6 @@ export default function HeroSection() {
               >
                 Where Movement <br /> Meets Mindfulness
               </Typography>
->>>>>>> f5adfa1a77ea07c35b9845f19374153e1c7d4f84
 
               <Typography
                 variant="body1"
