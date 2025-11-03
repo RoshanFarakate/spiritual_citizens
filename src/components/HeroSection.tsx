@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Box, Button, Container, Stack, Typography } from "@mui/material";
 import { animate, motion, useMotionValue } from "framer-motion";
-import { Player } from "@lottiefiles/react-lottie-player";
-import Meditation from "./../assets/home_images/Meditation.json";
 import YogaVideo from "./../assets/home_images/3422946-hd_1906_1080_30fps.mp4";
+import YogaGif from "./../assets/home_images/01.gif";
 import { useNavigate } from "react-router-dom";
 
 // ✅ Counter animation component
@@ -41,9 +40,9 @@ export default function HeroSection() {
       sx={{
         bgcolor: "white",
         py: { xs: 2, md: 4 },
+        pt: { xs: 8, md: 12 },
         position: "relative",
         overflow: "hidden",
-        mt: 0,
       }}
     >
       {/* ✅ Background Yoga Video */}
@@ -80,7 +79,7 @@ export default function HeroSection() {
           spacing={6}
           sx={{
             px: { xs: 1, md: 4 },
-            mt: 0,
+            mt: -3,
             pt: 0,
           }}
         >
@@ -97,7 +96,7 @@ export default function HeroSection() {
                 fontWeight="bold"
                 gutterBottom
                 sx={{
-                  fontFamily: "'EB Garamond', serif", // ✅ Garamond font
+                  fontFamily: "'EB Garamond', serif",
                   fontSize: { xs: "2rem", md: "3rem", lg: "3.5rem" },
                   lineHeight: 1.2,
                 }}
@@ -110,19 +109,22 @@ export default function HeroSection() {
                 color="text.secondary"
                 gutterBottom
                 sx={{
-                  fontFamily: "'General Sans', sans-serif", // ✅ General Sans font
+                  fontFamily: "'General Sans', sans-serif",
                   fontSize: { xs: "1rem", md: "1.25rem" },
                   mt: 1,
                 }}
               >
-                Begin the journey inward. Virtue over strength.
+                Begin the journey Inward, With every Breath.
               </Typography>
             </motion.div>
 
             <Stack
               direction="row"
               spacing={2}
-              sx={{ mt: 3, mb: { xs: 8, md: 10 } }}
+              sx={{
+                mt: 3,
+                mb: { xs: 10, md: 14 },
+              }}
             >
               <Button
                 variant="contained"
@@ -149,14 +151,14 @@ export default function HeroSection() {
             </Stack>
           </Box>
 
-          {/* ---------- RIGHT CONTENT (YOGA LOTTIE) ---------- */}
+          {/* ---------- RIGHT CONTENT (YOGA LOGO) ---------- */}
           <Box
             flex={1}
             sx={{
               textAlign: "center",
               position: "relative",
               zIndex: 1,
-              mt: { xs: 0, md: -4 },
+              mt: { xs: -2, md: -6 },
             }}
           >
             <motion.div
@@ -164,14 +166,16 @@ export default function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1 }}
             >
-              <Player
-                autoplay
-                loop
-                src={Meditation}
-                style={{
-                  height: "500px",
-                  width: "500px",
+              <Box
+                component="img"
+                src={YogaGif}
+                alt="Yoga Meditation"
+                sx={{
+                  height: { xs: "230px", md: "360px" },
+                  width: { xs: "230px", md: "360px" },
                   margin: "0 auto",
+                  borderRadius: "50%",
+                  boxShadow: "0px 4px 20px rgba(0, 0, 0, 0.2)",
                 }}
               />
             </motion.div>
@@ -201,8 +205,6 @@ export default function HeroSection() {
               justifyContent={{ xs: "center", md: "flex-start" }}
               alignItems="center"
               spacing={6}
-              
-
               sx={{ px: { xs: 2, md: 6 } }}
             >
               {/* --- Years of Experience --- */}
@@ -213,7 +215,7 @@ export default function HeroSection() {
                 viewport={{ once: true }}
               >
                 <Typography variant="h3" fontWeight="bold" align="center">
-                  <CountUp from={5} to={10} />+
+                  <CountUp from={5} to={15} />+
                 </Typography>
                 <Typography variant="body1" align="center">
                   Years of Experience
@@ -293,6 +295,7 @@ export default function HeroSection() {
           left: "50%",
           right: "50%",
           ml: "-50vw",
+          marginBottom: 0,
         }}
       >
         <Container
@@ -318,7 +321,7 @@ export default function HeroSection() {
                 letterSpacing: "0.1em",
                 lineHeight: 1,
                 whiteSpace: "nowrap",
-                fontFamily: "'EB Garamond', serif", // ✅ Garamond
+                fontFamily: "'EB Garamond', serif",
               }}
             >
               Spiritual
@@ -342,7 +345,7 @@ export default function HeroSection() {
                 textAlign: "center",
                 fontSize: { xs: "3.5rem", md: "6rem", lg: "8rem" },
                 letterSpacing: "0.1em",
-                fontFamily: "'EB Garamond', serif", // ✅ Garamond
+                fontFamily: "'EB Garamond', serif",
               }}
             >
               Citizens
@@ -360,31 +363,53 @@ export default function HeroSection() {
               variant="body1"
               sx={{
                 mt: 6,
-                fontSize: { xs: "1rem", md: "1.25rem" },
-                maxWidth: "800px",
+                fontSize: { xs: "1.05rem", md: "1.3rem" },
+                maxWidth: { xs: "90%", md: "1100px" },
                 margin: "0 auto",
-                lineHeight: 1.8,
+                lineHeight: 2,
                 textAlign: "justify",
-                fontFamily: "'General Sans', sans-serif", // ✅ General Sans
+                letterSpacing: "0.02em",
+                wordSpacing: "0.1em",
+                fontFamily: "'General Sans', sans-serif",
               }}
             >
-              At Spiritual Citizen, we believe that true transformation begins when the
-              body and mind move in harmony. Our vision is rooted in the understanding
+              At <b>Spiritual Citizen</b>, we believe that true transformation begins when
+              the body and mind move in harmony. Our vision is rooted in the understanding
               that movement — when guided by awareness — becomes a sacred practice, not
               just of physical strength, but of inner clarity, balance, and purpose.
               <br />
-              We are more than a yoga space or a coaching platform. We are a community
-              for those who seek to live consciously, where breath becomes a guide, and
-              each step forward is aligned with deeper intention. Through a blend of
-              yoga, holistic health coaching, and immersive workshops, we help
-              individuals reconnect with their inner wisdom, awaken their spiritual
-              path, and embody a lifestyle of presence and vitality.
+              <br />
+              We are more than a yoga space or a coaching platform. We are a community for
+              those who seek to live consciously, where breath becomes a guide, and each
+              step forward is aligned with deeper intention. Through a blend of yoga,
+              holistic health coaching, and immersive workshops, we help individuals
+              reconnect with their inner wisdom, awaken their spiritual path, and embody a
+              lifestyle of presence and vitality.
+              <br />
               <br />
               In a fast-paced world, mindfulness is a revolution and movement is its
               rhythm. Whether you're beginning your journey or deepening your practice,
-              Spiritual Citizen invites you to explore the powerful intersection of
+              <b> Spiritual Citizen </b> invites you to explore the powerful intersection of
               motion and meditation, strength and softness, the self and the spirit.
-              <b> Come as you are. Leave as who you truly are.</b>
+              <br />
+              <br />
+              {/* ✅ Updated tagline */}
+              <Box
+                component="span"
+                sx={{
+                  display: "block",
+                  mt: 4,
+                  fontWeight: "700",
+                  fontSize: { xs: "2.2rem", sm: "3rem", md: "4rem", lg: "4.8rem" },
+                  color: "#000000",
+                  textAlign: "center",
+                  fontFamily: "'EB Garamond', serif",
+                  letterSpacing: "0.05em",
+                  lineHeight: 1.3,
+                }}
+              >
+                Come as you are. Leave as who you truly are.
+              </Box>
             </Typography>
           </motion.div>
         </Container>

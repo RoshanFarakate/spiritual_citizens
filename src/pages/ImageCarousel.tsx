@@ -62,8 +62,8 @@ const ImageCarousel: React.FC = () => {
           height: {
             xs: "220px", // mobile
             sm: "350px", // tablet
-            md: "500px", // laptop
-            lg: "827px", // desktop
+            md: "400px", // laptop
+            lg: "550px", // desktop
           },
           objectFit: "cover",
           transition: "0.5s ease-in-out",

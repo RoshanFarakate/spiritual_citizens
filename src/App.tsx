@@ -14,6 +14,7 @@ import YogaAboutSection from "./pages/about/YogaAboutSection";
 import WorkshopsSection from "./pages/about/WorkshopsAboutSection";
 import HealthCoachingSection from "./pages/about/HealthCoachingAboutSection";
 import KnowMoreButton from "./pages/KnowMoreButton";
+import ContactUs from "./pages/ContactUs";
 
 function App() {
   return (
@@ -26,14 +27,17 @@ function App() {
           path="/"
           element={
             <>
-              {/* Add IDs to match navbar scroll targets */}
               <section id="home">
                 <HeroSection />
               </section>
 
               <section id="offerings">
                 <CarouselPlaceholder />
-                <ImageCarousel />
+              </section>
+
+
+               <section id="gallery">
+                <ImageCarousel/>
               </section>
 
               <section id="about">
@@ -44,10 +48,7 @@ function App() {
                 <TestimonialsSection />
               </section>
 
-              <section id= "gallery"
-               >
-                <ImageCarousel/>
-               </section>
+             
 
               <section id="yoga">
                 <YogaSection />
@@ -58,7 +59,7 @@ function App() {
               </section>
 
               <section id="contact">
-                {/* Contact section anchor only (no footer here) */}
+                <ContactUs/>
               </section>
             </>
           }

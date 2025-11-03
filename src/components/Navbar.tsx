@@ -18,7 +18,7 @@ const navItems = [
   { label: "Offerings", path: "offerings" },
   { label: "Gallery", path: "gallery" },
   { label: "Testimonials", path: "testimonials" },
-  { label: "Contact", path: "contact" },
+  { label: "Contact", path: "contact" }, 
 ];
 
 export default function Navbar() {
@@ -72,14 +72,16 @@ export default function Navbar() {
                 alignItems: "center",
               }}
             >
-              {navItems.map((item) =>
-                item.label === "Contact" ? (
+              {navItems.map((item) => (
+                <ScrollLink
+                  key={item.label}
+                  to={item.path}
+                  smooth={true}
+                  duration={600}
+                  offset={-80} 
+                  onClick={handleMenuClose}
+                >
                   <Button
-                    key={item.label}
-                    onClick={() => {
-                      scroll.scrollToBottom({ smooth: true, duration: 600 });
-                      handleMenuClose();
-                    }}
                     sx={{
                       color: "hsla(0, 43%, 3%, 1)",
                       fontWeight: 500,
@@ -88,27 +90,8 @@ export default function Navbar() {
                   >
                     {item.label}
                   </Button>
-                ) : (
-                  <ScrollLink
-                    key={item.label}
-                    to={item.path}
-                    smooth={true}
-                    duration={600}
-                    offset={-80}
-                    onClick={handleMenuClose}
-                  >
-                    <Button
-                      sx={{
-                        color: "hsla(0, 43%, 3%, 1)",
-                        fontWeight: 500,
-                        textTransform: "none",
-                      }}
-                    >
-                      {item.label}
-                    </Button>
-                  </ScrollLink>
-                )
-              )}
+                </ScrollLink>
+              ))}
             </Box>
 
             {/* Mobile Nav */}
@@ -135,37 +118,25 @@ export default function Navbar() {
                   },
                 }}
               >
-                {navItems.map((item) =>
-                  item.label === "Contact" ? (
-                    <MenuItem
-                      key={item.label}
-                      onClick={() => {
-                        scroll.scrollToBottom({ smooth: true, duration: 600 });
-                        handleMenuClose();
-                      }}
+                {navItems.map((item) => (
+                  <MenuItem key={item.label} onClick={handleMenuClose}>
+                    <ScrollLink
+                      to={item.path}
+                      smooth={true}
+                      duration={600}
+                      offset={-80}
                     >
                       {item.label}
-                    </MenuItem>
-                  ) : (
-                    <MenuItem key={item.label} onClick={handleMenuClose}>
-                      <ScrollLink
-                        to={item.path}
-                        smooth={true}
-                        duration={600}
-                        offset={-80}
-                      >
-                        {item.label}
-                      </ScrollLink>
-                    </MenuItem>
-                  )
-                )}
+                    </ScrollLink>
+                  </MenuItem>
+                ))}
               </Menu>
             </Box>
           </Toolbar>
         </Box>
       </AppBar>
 
-      {/* Spacer */}
+      {/* Spacer to prevent overlap with fixed navbar */}
       <Toolbar />
     </>
   );
