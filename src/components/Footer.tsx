@@ -1,14 +1,30 @@
 import React from "react";
 import { Box, Typography, Stack } from "@mui/material";
+import { useNavigate } from "react-router-dom";
 import SpritualTextLogo from "../assets/contact_us_images/SpritualTextLogo.png";
 import SpiritualCitizenLogo from "../assets/contact_us_images/SpritualCitizenLogo.png";
 import RightArrow from "../assets/contact_us_images/RightArrow.png";
 import SocialLinksArrow from "../assets/contact_us_images/Social_Links_Arrow.png";
 
 const Footer: React.FC = () => {
+  const navigate = useNavigate();
+
+  // ✨ Smooth scroll handler
+  const handleScrollToSection = (sectionId: string) => {
+    if (window.location.pathname !== "/") {
+      navigate("/");
+      setTimeout(() => {
+        const section = document.getElementById(sectionId);
+        if (section) section.scrollIntoView({ behavior: "smooth" });
+      }, 500);
+    } else {
+      const section = document.getElementById(sectionId);
+      if (section) section.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <>
-      {/* 🦋 Footer Section */}
       <Box
         sx={{
           position: "relative",
@@ -117,7 +133,7 @@ const Footer: React.FC = () => {
               </Typography>
             </Box>
 
-            {/* Center Links */}
+            {/* Center Links (Smooth Scroll) */}
             <Box
               sx={{
                 flex: { xs: "1 1 100%", md: 1 },
@@ -138,22 +154,22 @@ const Footer: React.FC = () => {
                 }}
               >
                 {[
-                  "Home",
-                  "About",
-                  "Offerings",
-                  "Testimonials",
-                  "Gallery",
-                  "Join Now",
-                  "Contact",
-                ].map((link) => (
+                  { label: "Home", id: "home" },
+                  { label: "About", id: "about" },
+                  { label: "Offerings", id: "offerings" },
+                  { label: "Testimonials", id: "testimonials" },
+                  { label: "Join Now", id: "whychooseus" },
+                  { label: "Contact", id: "contact" },
+                ].map(({ label, id }) => (
                   <Typography
-                    key={link}
+                    key={label}
                     sx={{
                       cursor: "pointer",
                       "&:hover": { textDecoration: "underline" },
                     }}
+                    onClick={() => handleScrollToSection(id)}
                   >
-                    {link}
+                    {label}
                   </Typography>
                 ))}
               </Box>
@@ -192,10 +208,6 @@ const Footer: React.FC = () => {
                     label: "Facebook",
                     url: "https://www.facebook.com/share/17ZFdYJo95/?mibextid=wwXIfr",
                   },
-                  {
-                    label: "Email",
-                    url: "info@bhupinderkumar.com",
-                  },
                 ].map(({ label, url }) => (
                   <Stack
                     key={label}
@@ -231,6 +243,26 @@ const Footer: React.FC = () => {
               </Box>
             </Box>
           </Stack>
+        </Box>
+
+        {/* ⚡ Copyright Line */}
+        <Box
+          sx={{
+            textAlign: "center",
+            borderTop: "1px solid rgba(255,255,255,0.2)",
+            mt: 6,
+            pt: 3,
+          }}
+        >
+          <Typography
+            sx={{
+              fontSize: "14px",
+              fontFamily: "Outfit",
+              color: "rgba(255,255,255,0.7)",
+            }}
+          >
+            © {new Date().getFullYear()} Spiritual Citizen. All rights reserved.
+          </Typography>
         </Box>
       </Box>
     </>

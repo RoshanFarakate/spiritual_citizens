@@ -1,37 +1,37 @@
 import React from "react";
-import { Box, Container, Stack, Typography } from "@mui/material";
-import FitnessCenterIcon from "@mui/icons-material/FitnessCenter";
-import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
-import HomeIcon from "@mui/icons-material/Home";
-import PersonIcon from "@mui/icons-material/Person";
-import LocalDrinkIcon from "@mui/icons-material/LocalDrink";
+import { Box, Typography } from "@mui/material";
+// import FitnessCenterIcon from "@mui/icons-material/FitnessCenter";
+// import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
+// import HomeIcon from "@mui/icons-material/Home";
+// import PersonIcon from "@mui/icons-material/Person";
+// import LocalDrinkIcon from "@mui/icons-material/LocalDrink";
 import YogaPose from "../assets/information_images/Yogapose.png"; // 🧘 replace with your actual yoga image
 
 const WhyChooseUs: React.FC = () => {
   const darkBlue = "#0d47a1"; // 🌊 Consistent dark blue color
 
-  const items = [
-    {
-      icon: <FitnessCenterIcon sx={{ fontSize: 60, color: darkBlue }} />,
-      title: "No need for equipment",
-    },
-    {
-      icon: <EmojiEventsIcon sx={{ fontSize: 60, color: darkBlue }} />,
-      title: "Best Coaches & Champions",
-    },
-    {
-      icon: <HomeIcon sx={{ fontSize: 60, color: darkBlue }} />,
-      title: "Work out in total privacy",
-    },
-    {
-      icon: <PersonIcon sx={{ fontSize: 60, color: darkBlue }} />,
-      title: "Young Certified Trainers",
-    },
-    {
-      icon: <LocalDrinkIcon sx={{ fontSize: 60, color: darkBlue }} />,
-      title: "Sports Nutrition & Diet Advice",
-    },
-  ];
+  // const items = [
+  //   {
+  //     icon: <FitnessCenterIcon sx={{ fontSize: 60, color: darkBlue }} />,
+  //     title: "No need for equipment",
+  //   },
+  //   {
+  //     icon: <EmojiEventsIcon sx={{ fontSize: 60, color: darkBlue }} />,
+  //     title: "Best Coaches & Champions",
+  //   },
+  //   {
+  //     icon: <HomeIcon sx={{ fontSize: 60, color: darkBlue }} />,
+  //     title: "Work out in total privacy",
+  //   },
+  //   {
+  //     icon: <PersonIcon sx={{ fontSize: 60, color: darkBlue }} />,
+  //     title: "Young Certified Trainers",
+  //   },
+  //   {
+  //     icon: <LocalDrinkIcon sx={{ fontSize: 60, color: darkBlue }} />,
+  //     title: "Sports Nutrition & Diet Advice",
+  //   },
+  // ];
 
   return (
     <Box
@@ -99,7 +99,7 @@ const WhyChooseUs: React.FC = () => {
       </Typography>
 
       {/* 🌟 Horizontal Feature Icons */}
-      <Container>
+      {/* <Container>
         <Stack
           direction={{ xs: "column", md: "row" }}
           spacing={6}
@@ -135,7 +135,7 @@ const WhyChooseUs: React.FC = () => {
             </Box>
           ))}
         </Stack>
-      </Container>
+      </Container> */}
     </Box>
   );
 };

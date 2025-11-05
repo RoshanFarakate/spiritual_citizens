@@ -10,6 +10,7 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 
 import PersonAvatar from "../assets/testimonails_assets/Person_avatar.png";
+import Person1 from "../assets/testimonails_assets/dolly.jpeg"
 import Person2 from "../assets/testimonails_assets/Person2.jpeg";
 import Person3 from "../assets/testimonails_assets/Person3.jpg";
 import Person4 from "../assets/testimonails_assets/testimonial_four.png"
@@ -68,6 +69,8 @@ const TestimonialsSection = () => {
         return Person3;
       case "Sanjana Desai"  :
         return Person4;
+       case "Dolly":
+        return Person1 
       default:
         return PersonAvatar;
     }

@@ -1,13 +1,13 @@
 import React from "react";
 import { Box, Typography } from "@mui/material";
-import { useNavigate } from "react-router-dom"; // ✅ Navigation hook
+import { useNavigate } from "react-router-dom"; 
 
 // workshop
-import OfferingOne from "../assets/offerings_images/offering_one.png";
+import OfferingOne from "../assets/offerings_images/Icon-03.gif";
 // yoga
-import OfferingTwo from "../assets/offerings_images/offering_two.png";
+import OfferingTwo from "../assets/offerings_images/Icon-01.gif";
 // health coaching
-import OfferingThree from "../assets/offerings_images/offering_three.png";
+import OfferingThree from "../assets/offerings_images/Icon-02.gif";
 
 const CarouselPlaceholder = () => {
   const navigate = useNavigate();
@@ -19,7 +19,10 @@ const CarouselPlaceholder = () => {
   };
 
   return (
-    <Box sx={{ width: "100%" }}>
+    <Box sx={{ width: "100%",
+      backgroundColor: "#000",
+      marginTop: "-30px"
+     }}>
       {/* ================= Desktop / Laptop Layout ================= */}
       <Box
         sx={{
@@ -72,7 +75,7 @@ const CarouselPlaceholder = () => {
         <Typography
           sx={{
             position: "absolute",
-            top: "13.5vw",
+            top: "10.5vw",
             left: "22.8vw",
             width: "54.3vw",
             color: "#FFF",
@@ -89,7 +92,7 @@ const CarouselPlaceholder = () => {
         <Typography
           sx={{
             position: "absolute",
-            top: "18.8vw",
+            top: "17.8vw",
             left: "29.8vw",
             width: "45.1vw",
             color: "#FFF",
@@ -107,23 +110,17 @@ const CarouselPlaceholder = () => {
           {
             img: OfferingOne,
             label: "WORKSHOPS",
-            domeLeft: "10.2vw",
-            imgLeft: "12.8vw",
-            textLeft: "10.2vw",
+            domeLeft: "22vw",
           },
           {
             img: OfferingTwo,
             label: "YOGA",
-            domeLeft: "34.6vw",
-            imgLeft: "40.9vw",
-            textLeft: "34.6vw",
+            domeLeft: "49.5vw",
           },
           {
             img: OfferingThree,
             label: "HEALTH COACHING",
-            domeLeft: "64.1vw",
-            imgLeft: "68.9vw",
-            textLeft: "64.1vw",
+            domeLeft: "77vw",
           },
         ].map((item, i) => (
           <React.Fragment key={i}>
@@ -135,36 +132,42 @@ const CarouselPlaceholder = () => {
                 backgroundColor: "#FFF",
                 borderRadius: "50%",
                 position: "absolute",
-                top: "24.4vw",
+                top: "35vw",
                 left: item.domeLeft,
+                transform: "translate(-50%, -50%)",
                 zIndex: 5,
               }}
             />
-            {/* Image */}
+
+            {/* Centered Image */}
             <Box
               component="img"
               src={item.img}
               alt={item.label}
               onClick={() => handleClick(item.label)}
               sx={{
-                width: i === 0 ? "20.4vw" : i === 1 ? "17.6vw" : "18.1vw",
-                height: i === 0 ? "17.3vw" : i === 1 ? "17vw" : "15vw",
+                width: i === 1 ? "22vw" : "20vw",
+                height: i === 1 ? "20vw" : "18.5vw",
                 position: "absolute",
-                top: i === 2 ? "28vw" : "26.5vw",
-                left: item.imgLeft,
+                top: "35vw",
+                left: item.domeLeft,
+                transform: "translate(-50%, -50%)",
                 zIndex: 6,
-                borderRadius: "8px",
+                borderRadius: "10px",
+                objectFit: "contain",
                 cursor: "pointer",
-                transition: "transform 0.3s",
-                "&:hover": { transform: "scale(1.05)" },
+                transition: "transform 0.3s ease-in-out",
+                "&:hover": { transform: "translate(-50%, -50%) scale(1.07)" },
               }}
             />
+
             {/* Label */}
             <Typography
               sx={{
                 position: "absolute",
                 top: "48vw",
-                left: item.textLeft,
+                left: item.domeLeft,
+                transform: "translateX(-50%)",
                 width: i === 1 ? "30.2vw" : "25.6vw",
                 color: "#FFF",
                 fontFamily: "'Playfair Display', serif",
@@ -203,6 +206,7 @@ const CarouselPlaceholder = () => {
         >
           Create Your Daily Ritual
         </Typography>
+
         <Typography
           sx={{
             color: "#FFF",
@@ -247,19 +251,20 @@ const CarouselPlaceholder = () => {
                 alt={item.label}
                 onClick={() => handleClick(item.label)}
                 sx={{
-                  width: "50vw",
-                  height: "38vw",
-                  borderRadius: "8px",
+                  width: "75vw",
+                  height: "60vw",
+                  borderRadius: "10px",
+                  objectFit: "contain",
                   cursor: "pointer",
                   transition: "transform 0.3s",
-                  "&:hover": { transform: "scale(1.05)" },
+                  "&:hover": { transform: "scale(1.07)" },
                 }}
               />
             </Box>
             <Typography
               sx={{
                 color: "#FFF",
-                  fontFamily: "'EB Garamond', serif",
+                fontFamily: "'EB Garamond', serif",
                 fontWeight: 900,
                 fontSize: "5vw",
                 textAlign: "center",
